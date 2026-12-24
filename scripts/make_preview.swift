@@ -30,7 +30,13 @@ for spec in a[5...] {
 }
 let theme = AVURLAsset(url: URL(fileURLWithPath: a[3]))
 let music = try await theme.loadTracks(withMediaType: .audio)[0]
-try audio.insertTimeRange(CMTimeRange(start: .zero, duration: cursor), of: music, at: .zero)
+let themeLength = try await theme.load(.duration)
+var filled = CMTime.zero
+while filled < cursor {
+    let part = min(themeLength, cursor - filled)
+    try audio.insertTimeRange(CMTimeRange(start: .zero, duration: part), of: music, at: filled)
+    filled = filled + part
+}
 let mix = AVMutableAudioMix()
 let level = AVMutableAudioMixInputParameters(track: audio)
 level.setVolumeRamp(fromStartVolume: 0.8, toEndVolume: 0, timeRange: CMTimeRange(start: cursor - CMTime(seconds: 1, preferredTimescale: 600), duration: CMTime(seconds: 1, preferredTimescale: 600)))
@@ -47,6 +53,8 @@ let videoComp = try await AVMutableVideoComposition.videoComposition(with: comp)
     request.finish(with: image.cropped(to: CGRect(origin: .zero, size: size)), context: nil)
 }
 videoComp.renderSize = size
+// Without this the output copies the recording's own 60+ fps timing, which App Store Connect rejects.
+videoComp.sourceTrackIDForFrameTiming = kCMPersistentTrackID_Invalid
 videoComp.frameDuration = CMTime(value: 1, timescale: fps)
 
 try? FileManager.default.removeItem(at: out)
