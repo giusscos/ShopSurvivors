@@ -7,17 +7,17 @@ enum DifficultyTier: Int, CaseIterable, Identifiable {
 
     var displayName: String {
         switch self {
-        case .easy:   "EASY"
-        case .normal: "NORMAL"
-        case .hard:   "HARD"
+        case .easy:   String(localized: "EASY", comment: "Difficulty")
+        case .normal: String(localized: "NORMAL", comment: "Difficulty")
+        case .hard:   String(localized: "HARD", comment: "Difficulty")
         }
     }
 
     var blurb: String {
         switch self {
-        case .easy:   "More budget · fewer clerks"
-        case .normal: "Standard challenge"
-        case .hard:   "Less budget · relentless spawn"
+        case .easy:   String(localized: "More budget · fewer clerks")
+        case .normal: String(localized: "Standard challenge")
+        case .hard:   String(localized: "Less budget · relentless spawn")
         }
     }
 
@@ -32,12 +32,10 @@ enum DifficultyTier: Int, CaseIterable, Identifiable {
 
 struct StoreLevel: Identifiable, Equatable {
     let id: String
-    let name: String
-    let subtitle: String
     /// Campaign duration in seconds. `0` means endless (no timed win).
     let duration: TimeInterval
     let startingBudget: CGFloat
-    let floorColor: Color
+    let wallColor: Color
     let accentColor: Color
     let clerkWeights: [ClerkType: Double]
     let startingWeapon: WeaponKind
@@ -48,6 +46,24 @@ struct StoreLevel: Identifiable, Equatable {
     /// Shelf count hint for arena variety.
     let shelfCount: Int
     var isEndless: Bool { duration <= 0 }
+
+    var name: String {
+        switch baseId {
+        case "electronics": String(localized: "Electronics Megamart")
+        case "fashion": String(localized: "Fashion Boutique")
+        case "grocery": String(localized: "Grocery Warehouse")
+        default: String(localized: "Midnight Mall")
+        }
+    }
+
+    var subtitle: String {
+        switch baseId {
+        case "electronics": String(localized: "Warranty pushers inbound")
+        case "fashion": String(localized: "It looks amazing on you")
+        case "grocery": String(localized: "Free samples aren't free")
+        default: String(localized: "No closing time")
+        }
+    }
 
     /// Progress used for spawn ramp. Endless uses a soft cap so difficulty keeps climbing.
     func difficultyProgress(elapsed: TimeInterval) -> CGFloat {
@@ -80,11 +96,9 @@ struct StoreLevel: Identifiable, Equatable {
     static let all: [StoreLevel] = [
         StoreLevel(
             id: "electronics",
-            name: "Electronics Megamart",
-            subtitle: "Warranty pushers inbound",
             duration: 120,
             startingBudget: 120,
-            floorColor: Color(red: 0.12, green: 0.22, blue: 0.32),
+            wallColor: Color(red: 0.13, green: 0.36, blue: 0.46),
             accentColor: Color(red: 0.25, green: 0.72, blue: 0.85),
             clerkWeights: [
                 .pitcher: 0.45,
@@ -100,11 +114,9 @@ struct StoreLevel: Identifiable, Equatable {
         ),
         StoreLevel(
             id: "fashion",
-            name: "Fashion Boutique",
-            subtitle: "It looks amazing on you",
             duration: 150,
             startingBudget: 100,
-            floorColor: Color(red: 0.28, green: 0.16, blue: 0.18),
+            wallColor: Color(red: 0.55, green: 0.27, blue: 0.33),
             accentColor: Color(red: 0.95, green: 0.55, blue: 0.35),
             clerkWeights: [
                 .pitcher: 0.35,
@@ -120,11 +132,9 @@ struct StoreLevel: Identifiable, Equatable {
         ),
         StoreLevel(
             id: "grocery",
-            name: "Grocery Warehouse",
-            subtitle: "Free samples aren't free",
             duration: 180,
             startingBudget: 80,
-            floorColor: Color(red: 0.16, green: 0.2, blue: 0.14),
+            wallColor: Color(red: 0.33, green: 0.42, blue: 0.2),
             accentColor: Color(red: 0.55, green: 0.78, blue: 0.35),
             clerkWeights: [
                 .pitcher: 0.3,
@@ -143,11 +153,9 @@ struct StoreLevel: Identifiable, Equatable {
     /// Survive until the wallet is wiped. Score = seconds lasted.
     static let endless = StoreLevel(
         id: "endless",
-        name: "Midnight Mall",
-        subtitle: "No closing time — last as long as you can",
         duration: 0,
         startingBudget: 100,
-        floorColor: Color(red: 0.1, green: 0.08, blue: 0.18),
+        wallColor: Color(red: 0.13, green: 0.09, blue: 0.26),
         accentColor: Color(red: 0.75, green: 0.45, blue: 0.95),
         clerkWeights: [
             .pitcher: 0.25,
@@ -198,10 +206,10 @@ struct StoreLevel: Identifiable, Equatable {
         switch tier {
         case .easy:
             return StoreLevel(
-                id: id + "_easy", name: name, subtitle: subtitle,
+                id: id + "_easy",
                 duration: duration > 0 ? duration * 0.8 : 0,
                 startingBudget: startingBudget * 1.4,
-                floorColor: floorColor, accentColor: accentColor,
+                wallColor: wallColor, accentColor: accentColor,
                 clerkWeights: clerkWeights, startingWeapon: startingWeapon,
                 spawnIntervalStart: spawnIntervalStart * 1.5,
                 spawnIntervalEnd: spawnIntervalEnd * 1.5,
@@ -212,10 +220,10 @@ struct StoreLevel: Identifiable, Equatable {
             return self
         case .hard:
             return StoreLevel(
-                id: id + "_hard", name: name, subtitle: subtitle,
+                id: id + "_hard",
                 duration: duration > 0 ? duration * 1.3 : 0,
                 startingBudget: startingBudget * 0.65,
-                floorColor: floorColor, accentColor: accentColor,
+                wallColor: wallColor, accentColor: accentColor,
                 clerkWeights: clerkWeights, startingWeapon: startingWeapon,
                 spawnIntervalStart: spawnIntervalStart * 0.75,
                 spawnIntervalEnd: spawnIntervalEnd * 0.75,

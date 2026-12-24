@@ -10,60 +10,34 @@ final class CompanionNode: SKSpriteNode {
     var chatCooldown: TimeInterval = 0
     let walk = WalkAnimator(baseName: "companion")
     let browseSpeed: CGFloat = 55
-    private let statusLabel: SKLabelNode
 
-    static let shoppingLines: [String] = [
-        "I think I need one more of this!",
-        "This is really cool!",
-        "Wow, this is 50% off!",
-        "Wait… do we already have this?",
-        "Ooh, impulse buy!",
-        "It's practically free!",
-        "My cart needs this.",
-        "Look at that clearance!",
-        "Two is better than one!",
-        "This matches everything!",
-        "Don't leave without this!",
-        "Treat yourself energy!",
-        "Limited shelf vibes!",
-        "Budget who?",
-    ]
+    static var shoppingLines: [String] {
+        [
+            String(localized: "I need one more of these!"),
+            String(localized: "This is so cool!"),
+            String(localized: "Wow, 50% off!"),
+            String(localized: "Do we already have this?"),
+            String(localized: "Ooh, impulse buy!"),
+            String(localized: "It's practically free!"),
+            String(localized: "My cart needs this."),
+            String(localized: "Look at that clearance!"),
+            String(localized: "Two is better than one!"),
+            String(localized: "This matches everything!"),
+            String(localized: "Treat yourself!"),
+            String(localized: "Budget? What budget?"),
+        ]
+    }
 
     init() {
-        let tex = SKTexture(imageNamed: "companion_idle")
-        tex.filteringMode = .nearest
-        let status = SKLabelNode(fontNamed: "Menlo-Bold")
-        status.name = "status"
-        status.text = "shopping…"
-        status.fontSize = 8
-        status.fontColor = .white
-        status.verticalAlignmentMode = .top
-        status.position = CGPoint(x: 0, y: -20)
-        status.zPosition = 2
-        self.statusLabel = status
-
-        super.init(texture: tex, color: .clear, size: CGSize(width: 34, height: 34))
+        super.init(texture: Sprites.texture("companion_idle"), color: .clear, size: CGSize(width: 36, height: 49.5))
         name = "companion"
-        zPosition = 18
-
-        let tag = SKLabelNode(fontNamed: "Menlo-Bold")
-        tag.text = "FRIEND"
-        tag.fontSize = 9
-        tag.fontColor = SKColor(red: 1.0, green: 0.55, blue: 0.35, alpha: 1)
-        tag.verticalAlignmentMode = .bottom
-        tag.position = CGPoint(x: 0, y: 20)
-        tag.zPosition = 2
-        addChild(tag)
-        addChild(status)
+        anchorPoint = CGPoint(x: 0.5, y: 0.36)
+        addChild(Sprites.shadow(width: 32, y: -16))
+        addChild(ActorTag.make(String(localized: "FRIEND", comment: "Tag above the friend's character. Keep short."), color: UIColor(red: 1.0, green: 0.74, blue: 0.42, alpha: 1)))
     }
 
     @available(*, unavailable)
     required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
-    }
-
-    func setStatus(_ text: String) {
-        guard statusLabel.text != text else { return }
-        statusLabel.text = text
     }
 }

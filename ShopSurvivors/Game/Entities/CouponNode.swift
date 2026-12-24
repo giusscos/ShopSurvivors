@@ -5,37 +5,14 @@ final class CouponNode: SKSpriteNode {
     let lureRadius: CGFloat = 140
 
     init() {
-        let tex = SKTexture(imageNamed: "coupon")
-        tex.filteringMode = .nearest
-        super.init(texture: tex, color: .clear, size: CGSize(width: 32, height: 26))
+        super.init(texture: Sprites.texture("coupon"), color: .clear, size: CGSize(width: 42, height: 31.5))
         name = "coupon"
-        zPosition = 12
+        zPosition = Layer.pickup
 
-        let ring = SKShapeNode(circleOfRadius: lureRadius)
-        ring.strokeColor = SKColor(red: 1, green: 0.75, blue: 0.2, alpha: 0.45)
-        ring.lineWidth = 2
-        ring.fillColor = SKColor(red: 1, green: 0.8, blue: 0.2, alpha: 0.08)
-        ring.zPosition = -1
-        ring.name = "lureRing"
+        let ring = SKSpriteNode(texture: FXTextures.lureRing, size: CGSize(width: lureRadius * 2, height: lureRadius * 2))
+        ring.zPosition = Layer.ground - Layer.pickup
+        ring.run(.repeatForever(.rotate(byAngle: .pi * 2, duration: 14)))
         addChild(ring)
-
-        let tag = SKLabelNode(fontNamed: "Menlo-Bold")
-        tag.text = "LURE"
-        tag.fontSize = 11
-        tag.fontColor = SKColor(red: 1, green: 0.85, blue: 0.2, alpha: 1)
-        tag.verticalAlignmentMode = .bottom
-        tag.position = CGPoint(x: 0, y: 18)
-        tag.zPosition = 2
-        addChild(tag)
-
-        let hint = SKLabelNode(fontNamed: "Menlo-Bold")
-        hint.text = "clerks go here"
-        hint.fontSize = 8
-        hint.fontColor = SKColor(white: 1, alpha: 0.7)
-        hint.verticalAlignmentMode = .top
-        hint.position = CGPoint(x: 0, y: -18)
-        hint.zPosition = 2
-        addChild(hint)
     }
 
     @available(*, unavailable)

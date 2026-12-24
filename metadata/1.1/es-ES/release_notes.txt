@@ -1,0 +1,6 @@
+• Gráficos pixel art totalmente nuevos
+• Combate más fluido, sin tirones por el sonido
+• Nuevo joystick: arrastra en cualquier punto de tu lado
+• CEBO rápido: toca para soltar, arrastra para apuntar
+• Interfaz y menús más claros
+• Ahora en español y ocho idiomas más

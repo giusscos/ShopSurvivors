@@ -15,7 +15,7 @@ struct DifficultyPickerView: View {
 
             VStack(spacing: 12) {
                 VStack(spacing: 4) {
-                    Text(store.name.uppercased())
+                    Text(verbatim: store.name.localizedUppercase)
                         .font(.system(size: 11, weight: .bold, design: .rounded))
                         .foregroundStyle(Color(store.accentColor))
                     Text("Choose Difficulty")
@@ -23,38 +23,26 @@ struct DifficultyPickerView: View {
                         .foregroundStyle(.white)
                 }
 
-                HStack(alignment: .top, spacing: 10) {
+                HStack(alignment: .top, spacing: 12) {
                     ForEach(DifficultyTier.allCases) { tier in
                         difficultyCard(tier)
                             .frame(maxWidth: .infinity)
                     }
                 }
 
-                Button {
-                    dismiss()
-                } label: {
-                    Text("Cancel")
-                        .font(.system(size: 14, weight: .semibold, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.7))
-                        .frame(maxWidth: .infinity)
-                        .padding(.vertical, 6)
-                }
+                Button("Cancel") { dismiss() }
+                    .font(Theme.font(15, .semibold))
+                    .foregroundStyle(.white.opacity(0.8))
+                    .frame(minWidth: 120, minHeight: 44)
+                    .contentShape(Rectangle())
                 .buttonStyle(.plain)
-                .accessibilityLabel("Cancel")
             }
             .padding(.horizontal, 20)
             .padding(.top, 16)
             .padding(.bottom, 12)
-            .frame(maxWidth: 520)
-            .background(
-                RoundedRectangle(cornerRadius: 16, style: .continuous)
-                    .fill(Color(red: 0.08, green: 0.12, blue: 0.16))
-                    .overlay(
-                        RoundedRectangle(cornerRadius: 16, style: .continuous)
-                            .stroke(Color.white.opacity(0.12), lineWidth: 1)
-                    )
-            )
-            .padding(.horizontal, 40)
+            .frame(maxWidth: 580)
+            .cardPanel(accent: store.accentColor)
+            .padding(.horizontal, 20)
         }
     }
 
@@ -73,14 +61,15 @@ struct DifficultyPickerView: View {
         } label: {
             VStack(alignment: .leading, spacing: 6) {
                 Text(tier.displayName)
-                    .font(.system(size: 14, weight: .black, design: .rounded))
+                    .font(Theme.font(18, .black))
                     .foregroundStyle(tier.accentColor)
 
                 Text(tier.blurb)
-                    .font(.system(size: 11, weight: .medium, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.65))
+                    .font(Theme.font(12, .medium))
+                    .foregroundStyle(.white.opacity(0.75))
                     .multilineTextAlignment(.leading)
-                    .lineLimit(2)
+                    .lineLimit(2, reservesSpace: true)
+                    .minimumScaleFactor(0.8)
                     .frame(maxWidth: .infinity, alignment: .topLeading)
 
                 Rectangle()
@@ -91,7 +80,7 @@ struct DifficultyPickerView: View {
                 VStack(alignment: .leading, spacing: 4) {
                     statRow("Budget", String(format: "$%.0f", Double(variant.startingBudget)))
                     if !store.isEndless {
-                        statRow("Time", "\(Int(variant.duration))s")
+                        statRow("Time", clock(variant.duration))
                     }
                     statRow("Max clerks", "\(variant.maxClerks)")
                 }
@@ -109,19 +98,24 @@ struct DifficultyPickerView: View {
         }
         .buttonStyle(.plain)
         .frame(maxWidth: .infinity)
-        .accessibilityLabel("\(tier.displayName): \(tier.blurb). Budget \(String(format: "$%.0f", Double(variant.startingBudget)))")
-        .accessibilityHint("Double tap to start")
+        .accessibilityElement(children: .combine)
     }
 
-    private func statRow(_ label: String, _ value: String) -> some View {
+    private func clock(_ seconds: TimeInterval) -> String {
+        String(format: "%d:%02d", Int(seconds) / 60, Int(seconds) % 60)
+    }
+
+    private func statRow(_ label: LocalizedStringKey, _ value: String) -> some View {
         HStack {
             Text(label)
-                .font(.system(size: 10, weight: .medium, design: .rounded))
-                .foregroundStyle(.white.opacity(0.4))
+                .font(.system(size: 12, weight: .medium, design: .rounded))
+                .foregroundStyle(.white.opacity(0.65))
+                .lineLimit(1)
+                .minimumScaleFactor(0.7)
             Spacer()
             Text(value)
-                .font(.system(size: 11, weight: .bold, design: .rounded))
-                .foregroundStyle(.white.opacity(0.85))
+                .font(.system(size: 13, weight: .bold, design: .rounded))
+                .foregroundStyle(.white)
         }
     }
 }

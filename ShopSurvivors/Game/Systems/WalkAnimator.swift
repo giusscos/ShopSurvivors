@@ -2,6 +2,8 @@ import SpriteKit
 
 /// 3-frame walk cycle using `name_idle`, `name_walk1`, `name_walk2`.
 final class WalkAnimator {
+    /// Children with this name keep facing the player when the sprite flips.
+    static let tagName = "tag"
     private static var textureCache: [String: [SKTexture]] = [:]
 
     private let textures: [SKTexture]
@@ -16,21 +18,16 @@ final class WalkAnimator {
             return
         }
 
-        let names = ["\(baseName)_idle", "\(baseName)_walk1", "\(baseName)_walk2"]
-        var loaded: [SKTexture] = []
-        for n in names {
-            var t = SKTexture(imageNamed: n)
-            if t.size().width < 1 {
-                t = SKTexture(imageNamed: baseName)
-            }
-            t.filteringMode = .nearest
-            loaded.append(t)
-        }
-        while loaded.count < 3 {
-            loaded.append(loaded.last ?? SKTexture(imageNamed: baseName))
-        }
+        let loaded = ["idle", "walk1", "walk2"].map { Sprites.texture("\(baseName)_\($0)") }
         Self.textureCache[baseName] = loaded
         textures = loaded
+    }
+
+    /// Call when a pooled sprite's scale and texture are reset from outside.
+    func reset() {
+        frameIndex = 0
+        timer = 0
+        lastFacingSign = 0
     }
 
     func update(sprite: SKSpriteNode, moving: Bool, facingDX: CGFloat, dt: TimeInterval) {
@@ -46,13 +43,9 @@ final class WalkAnimator {
         if facingSign != lastFacingSign {
             lastFacingSign = facingSign
             sprite.xScale = facingSign
-            if let clerk = sprite as? ClerkNode {
-                clerk.syncNameTagFacing()
-            } else {
-                let labelScale: CGFloat = facingSign < 0 ? -1 : 1
-                for case let label as SKLabelNode in sprite.children {
-                    label.xScale = labelScale
-                }
+            // Counter-flip text so it never reads mirrored.
+            for child in sprite.children where child.name == Self.tagName {
+                child.xScale = facingSign
             }
         }
 

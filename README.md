@@ -27,10 +27,10 @@ Clear all three campaign stores to unlock **Midnight Mall** — an endless run s
 1. **First launch** shows a short **manga lore intro** (skip anytime; replay from Settings)
 2. **Title** → How to Play / Settings, or **Enter the Mall**
 3. In the **mall corridor**, walk (or tap) into a store door with your friend
-4. Move with the **left joystick** (or a connected game controller)
+4. Drag anywhere on the **joystick side** of the screen to move (or use a connected game controller)
 5. Your **FRIEND** browses the store on their own — protect them
 6. **Walk into clerks** to shove them away
-7. **Hold LURE** and drag onto the floor, release to drop a coupon that draws clerks away
+7. **Tap LURE** to drop a coupon that draws clerks away, or drag from it to aim
 8. Defeat clerks → pick up **+XP** gems → level up → pick an upgrade
 9. Survive until the timer ends with money left (or last as long as you can in Endless)
 
@@ -40,9 +40,10 @@ First store run shows a short **tutorial overlay** (skippable). Replay it anytim
 
 | Control | Action |
 |---------|--------|
-| Left joystick | Move (works while aiming a coupon) |
-| Hold LURE + drag | Place coupon; release to drop |
-| Pause (top right) | Pause, legend, music/SFX toggles, quit |
+| Drag on the joystick side (left or right, set in Settings) | Move (works while aiming a coupon) |
+| Tap LURE | Drop a coupon next to you |
+| Drag from LURE | Aim the coupon; release to drop |
+| Pause (top right) | Pause, weapons, toggles, restart, quit |
 
 ### Game controller
 
@@ -113,12 +114,12 @@ ASC setup checklist (IDs, score format, art): `metadata/1.0/game-center-setup.md
 
 ## Weapons (auto)
 
-| Short | Name | Behavior |
-|-------|------|----------|
-| AURA | Price Aura | Small damage ring around you |
-| RCP | Receipts | Projectiles at nearest clerks |
-| LASER | Barcode Laser | Sweeping beam |
-| BAG | Shopping Bag | Knockback pulse around you |
+| Name | Behavior |
+|------|----------|
+| Price Aura | Small damage ring around you |
+| Receipts | Projectiles at nearest clerks |
+| Barcode Laser | Sweeping beam |
+| Shopping Bag | Knockback pulse around you |
 
 Unlocked / upgraded via XP level-up cards.
 
@@ -126,7 +127,7 @@ Unlocked / upgraded via XP level-up cards.
 
 ## Coupons (LURE)
 
-- Hold the orange **HOLD LURE** button and drag into the arena
+- Tap the orange **LURE** button to drop one next to you, or drag from it to aim
 - On controller, press **A** to drop a lure ahead of the player
 - Release to drop; clerks in range path to the coupon for a few seconds
 - Cooldown between uses (can be improved via upgrades)
@@ -151,7 +152,7 @@ Multi-level-ups queue separate upgrade choices so you never lose a pick.
 - **SpriteKit** — mall hub, arena, entities, combat, spawning
 - **GameKit** — Game Center auth, leaderboards, achievements
 - **GameController** — extended gamepad input
-- **AVFoundation** — looping soundtrack + short SFX (`mall_survivors_theme.wav`, `sfx_*.wav`)
+- **AVFoundation** — looping soundtrack + short SFX preloaded in `SFXEngine` (`mall_survivors_theme.wav`, `sfx_*.wav`)
 - **Landscape only** (iPhone & iPad)
 - Target: iOS 18.6+
 - Privacy Manifest: `PrivacyInfo.xcprivacy` (UserDefaults only; no tracking)
@@ -177,10 +178,23 @@ ShopSurvivors/
   Assets.xcassets/               # Pixel sprites + app icon
   Resources/                     # Theme + SFX wavs
 Art/                             # Game Center leaderboard & achievement art (ASC)
-metadata/1.0/                    # ASC setup notes
+metadata/1.0/, metadata/1.1/     # ASC setup notes, localized listing
 scripts/generate_assets.py       # Regenerate pixel art
 scripts/generate_sfx.py          # Regenerate SFX wavs
 ```
+
+---
+
+## Localization
+
+English plus es, fr, de, it, pt-BR, ja, ko, zh-Hans and zh-Hant. Edit `scripts/localization/strings.txt`, then:
+
+```bash
+xcodebuild -exportLocalizations -project ShopSurvivors.xcodeproj -localizationPath /tmp/loc -exportLanguage en
+python3 scripts/localization/build_catalog.py "/tmp/loc/en.xcloc/Localized Contents/en.xliff"
+```
+
+The script stops if a string in the code has no translation or a placeholder does not match.
 
 ---
 
@@ -206,7 +220,7 @@ python3 scripts/generate_sfx.py
 - Shelves are **solid** (no walking through); layout density varies by store
 - Music/SFX use `.playback` (play even with the mute switch); toggles in Settings and pause
 - HUD labels: `YOU`, `FRIEND`, `+XP`, `LURE` (labels stay readable when facing left)
-- Pause menu includes a short legend plus music/SFX toggles (controller mapping when a pad is connected)
+- Pause menu lists your weapons, sound and haptics toggles, and restart
 - Title uses **title_splash** art; first store entry can show coaching steps
 - First launch plays a **4-panel manga lore intro** (vignette + light motion); skipped after that, replayable in Settings
 - SpriteKit views request **120 fps** with real delta time (ProMotion-safe)
@@ -219,6 +233,12 @@ python3 scripts/generate_sfx.py
 ## App Store Connect checklist
 
 See `metadata/1.0/app-store-checklist.md`.
+
+---
+
+## Demo launch arguments (Debug builds)
+
+`-demoStore electronics`, `-demoScreen upgrade` and `-demoStress YES` open a store, a screen or a full-store stress run directly. See `Game/Systems/DemoMode.swift`.
 
 ---
 

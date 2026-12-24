@@ -38,8 +38,7 @@ final class AudioManager {
     static let shared = AudioManager()
 
     private var musicPlayer: AVAudioPlayer?
-    private var sfxPlayers: [String: [AVAudioPlayer]] = [:]
-    private let sfxPoolSize = 3
+    private let sfxEngine = SFXEngine()
     private var isSetup = false
 
     var musicEnabled: Bool {
@@ -69,7 +68,7 @@ final class AudioManager {
         isSetup = true
         activateSession()
         loadMusic()
-        preloadSFX()
+        sfxEngine.load(names: SFX.allCases.map(\.rawValue))
     }
 
     private func activateSession() {
@@ -98,28 +97,6 @@ final class AudioManager {
         }
     }
 
-    private func preloadSFX() {
-        for sfx in SFX.allCases {
-            guard let url = Bundle.main.url(forResource: sfx.rawValue, withExtension: "wav") else {
-                print("Missing \(sfx.rawValue).wav in bundle")
-                continue
-            }
-            var pool: [AVAudioPlayer] = []
-            for _ in 0..<sfxPoolSize {
-                do {
-                    let player = try AVAudioPlayer(contentsOf: url)
-                    player.prepareToPlay()
-                    pool.append(player)
-                } catch {
-                    print("SFX load error \(sfx.rawValue): \(error)")
-                }
-            }
-            if !pool.isEmpty {
-                sfxPlayers[sfx.rawValue] = pool
-            }
-        }
-    }
-
     func playMusic(forceRestart: Bool = false) {
         setup()
         guard musicEnabled else { return }
@@ -145,14 +122,11 @@ final class AudioManager {
     func playSFX(_ sfx: SFX, volume: Float = 1) {
         setup()
         guard sfxEnabled else { return }
-        if sfxPlayers[sfx.rawValue] == nil {
-            preloadSFX()
-        }
-        guard let pool = sfxPlayers[sfx.rawValue], !pool.isEmpty else { return }
-        // Prefer a free voice; if all busy, skip rather than restart mid-play (avoids main-thread hitches).
-        guard let player = pool.first(where: { !$0.isPlaying }) else { return }
-        player.volume = volume
-        player.currentTime = 0
-        player.play()
+        sfxEngine.play(sfx.rawValue, volume: volume)
+    }
+
+    func suspendSFX() {
+        guard isSetup else { return }
+        sfxEngine.suspend()
     }
 }

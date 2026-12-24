@@ -1,0 +1,6 @@
+• Pixel art entièrement refait
+• Combats plus fluides, sans saccades dues au son
+• Nouveau joystick : glisse n'importe où de ton côté
+• LEURRE rapide : touche pour poser, glisse pour viser
+• Interface et menus plus clairs
+• Disponible en français et huit autres langues

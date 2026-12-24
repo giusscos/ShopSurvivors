@@ -1,6 +1,8 @@
 import SpriteKit
 
 final class ClerkNode: SKSpriteNode {
+    static let spriteSize = CGSize(width: 34, height: 46.75)
+
     let clerkType: ClerkType
     var hp: CGFloat
     var pitchCooldown: TimeInterval = 0
@@ -8,32 +10,20 @@ final class ClerkNode: SKSpriteNode {
     var lureTimeRemaining: TimeInterval = 0
     var knockbackVelocity: CGVector = .zero
     var facingDX: CGFloat = 1
-    /// Set each frame by soft-separation when another clerk is within pack range.
+    /// Set by soft-separation when another clerk is within pack range.
     var hasPackNeighbor = false
     let walk: WalkAnimator
-    private let nameTag: SKLabelNode
 
     init(type: ClerkType) {
         self.clerkType = type
         self.hp = type.maxHP
         self.walk = WalkAnimator(baseName: type.spriteName)
-        let tex = SKTexture(imageNamed: "\(type.spriteName)_idle")
-        tex.filteringMode = .nearest
-
-        let tag = SKLabelNode(fontNamed: "Menlo-Bold")
-        tag.text = type.displayName.uppercased()
-        tag.fontSize = 7
-        tag.fontColor = SKColor(white: 1, alpha: 0.75)
-        tag.verticalAlignmentMode = .bottom
-        tag.position = CGPoint(x: 0, y: 16)
-        tag.zPosition = 2
-        self.nameTag = tag
-
-        super.init(texture: tex, color: .clear, size: CGSize(width: 32, height: 32))
+        super.init(texture: Sprites.texture("\(type.spriteName)_idle"), color: .clear, size: Self.spriteSize)
         name = "clerk"
-        zPosition = 15
+        // Position is the lower body, so collision circles line up with the feet.
+        anchorPoint = CGPoint(x: 0.5, y: 0.36)
+        addChild(Sprites.shadow(width: 28, y: -15))
         // No physics body — movement and separation are manual (avoids clerk pile-up solver cost).
-        addChild(tag)
     }
 
     @available(*, unavailable)
@@ -53,6 +43,7 @@ final class ClerkNode: SKSpriteNode {
     func prepareForReuse() {
         removeAllActions()
         alpha = 1
+        zRotation = 0
         setScale(1)
         colorBlendFactor = 0
         color = .clear
@@ -63,16 +54,7 @@ final class ClerkNode: SKSpriteNode {
         hasPackNeighbor = false
         facingDX = 1
         hp = clerkType.maxHP
-        xScale = 1
-        nameTag.xScale = 1
-    }
-
-    func setNameTagHidden(_ hidden: Bool) {
-        nameTag.isHidden = hidden
-    }
-
-    func syncNameTagFacing() {
-        guard !nameTag.isHidden else { return }
-        nameTag.xScale = xScale < 0 ? -1 : 1
+        texture = Sprites.texture("\(clerkType.spriteName)_idle")
+        walk.reset()
     }
 }

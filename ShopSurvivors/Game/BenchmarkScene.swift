@@ -93,7 +93,7 @@ final class BenchmarkScene: SKScene {
 
     override func didMove(to view: SKView) {
         anchorPoint = CGPoint(x: 0.5, y: 0.5)
-        backgroundColor = UIColor(red: 0.06, green: 0.09, blue: 0.13, alpha: 1)
+        backgroundColor = UIColor(red: 0.6, green: 0.7, blue: 0.75, alpha: 1)
         view.preferredFramesPerSecond = UIScreen.main.maximumFramesPerSecond
         view.ignoresSiblingOrder = true
         view.allowsTransparency = false
@@ -132,8 +132,7 @@ final class BenchmarkScene: SKScene {
             CGPoint(x: -140, y: 0), CGPoint(x: 140, y: 0),
         ]
         for pos in positions {
-            let prop = SKSpriteNode(imageNamed: "prop_shelf")
-            prop.texture?.filteringMode = .nearest
+            let prop = SKSpriteNode(texture: Sprites.texture("prop_electronics"))
             prop.size = shelfSize
             prop.position = pos
             prop.zPosition = -5
@@ -208,7 +207,6 @@ final class BenchmarkScene: SKScene {
 
     private func spawnClerk(type: ClerkType, ringIndex: Int, total: Int) {
         let clerk = acquireClerk(type: type)
-        clerk.setNameTagHidden(total >= 24)
         let angle = CGFloat(ringIndex) / CGFloat(max(1, total)) * 2 * .pi
         let ring = CGFloat(1 + ringIndex / 10)
         let r = ring * 48 + CGFloat.random(in: -12...12)
@@ -372,8 +370,9 @@ final class BenchmarkScene: SKScene {
             if hasKnockback {
                 clerk.position.x += clerk.knockbackVelocity.dx * CGFloat(stepDt)
                 clerk.position.y += clerk.knockbackVelocity.dy * CGFloat(stepDt)
-                clerk.knockbackVelocity.dx *= 0.85
-                clerk.knockbackVelocity.dy *= 0.85
+                let decay = CGFloat(pow(0.85, stepDt * 60))
+                clerk.knockbackVelocity.dx *= decay
+                clerk.knockbackVelocity.dy *= decay
                 let kvx = clerk.knockbackVelocity.dx, kvy = clerk.knockbackVelocity.dy
                 if kvx * kvx + kvy * kvy < 25 { clerk.knockbackVelocity = .zero }
                 resolveShelfCollision(clerk, radius: 12, previous: previous)

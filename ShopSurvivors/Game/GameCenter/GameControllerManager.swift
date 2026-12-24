@@ -40,6 +40,10 @@ final class GameControllerManager {
         GCController.controllers().contains {
             guard $0.extendedGamepad != nil else { return false }
             let name = ($0.vendorName ?? "").lowercased()
+            #if targetEnvironment(simulator)
+            // The simulator always reports a virtual "Gamepad", which would hide the touch controls.
+            if name == "gamepad" { return false }
+            #endif
             return !name.contains("keyboard") && !name.contains("virtual")
         }
     }

@@ -47,10 +47,15 @@ final class GameSession {
     var weapons: [OwnedWeapon] = []
     var moveSpeedMultiplier: CGFloat = 1
     var willpowerMultiplier: CGFloat = 1
-    /// Pitch callout text — ignored; refresh via `hudRevision` (avoids SpriteView parent thrash).
-    @ObservationIgnored var pitchBanner: String = ""
+    /// True while at least one clerk is draining the friend's budget. Refresh via `hudRevision`.
+    @ObservationIgnored var isFriendUnderPressure = false
+    @ObservationIgnored var clerksDefeated = 0
+    /// Set by `endRun` when this run beat the stored best for the store.
+    @ObservationIgnored private(set) var isNewBest = false
     var runID: UUID = UUID()
     var pickupToast: String = ""
+    /// Prompt under the mall corridor (written by StoreHubScene).
+    var hubHint: String = ""
     var luresDeployed: Int = 0
     /// When true, gameplay HUD shows a live FPS counter.
     var showFPS: Bool = false {
@@ -111,6 +116,8 @@ final class GameSession {
     @ObservationIgnored var moveVector: CGVector = .zero
     /// Latest camera center in world space (written by GameScene).
     @ObservationIgnored var cameraWorldPosition: CGPoint = .zero
+    /// Zoom applied to the camera on tall screens (written by GameScene).
+    @ObservationIgnored var cameraScale: CGFloat = 1
     /// World position to place coupon when aiming ends (set by GameScene / UI).
     @ObservationIgnored var couponAimWorld: CGPoint?
     @ObservationIgnored var couponDeployRequested: Bool = false
@@ -284,7 +291,9 @@ final class GameSession {
         weapons = [OwnedWeapon(kind: store.startingWeapon, level: 1)]
         moveSpeedMultiplier = 1
         willpowerMultiplier = 1
-        pitchBanner = ""
+        isFriendUnderPressure = false
+        clerksDefeated = 0
+        isNewBest = false
         pickupToast = ""
         luresDeployed = 0
         moveVector = .zero
@@ -403,26 +412,26 @@ final class GameSession {
         case .unlockWeapon:
             if let w = offer.weapon, !weapons.contains(where: { $0.kind == w }) {
                 weapons.append(OwnedWeapon(kind: w, level: 1))
-                showToast("New weapon: \(w.displayName)")
+                showToast(String(localized: "New weapon: \(w.displayName)"))
             }
         case .weaponLevel:
             if let w = offer.weapon, let i = weapons.firstIndex(where: { $0.kind == w }) {
                 weapons[i].level += 1
-                showToast("\(w.displayName) → Lv\(weapons[i].level)")
+                showToast(String(localized: "\(w.displayName) is now level \(weapons[i].level)"))
             }
         case .moveSpeed:
             moveSpeedMultiplier += 0.12
-            showToast("Move speed +12%")
+            showToast(String(localized: "+12% move speed"))
         case .couponCooldown:
             couponMaxCooldown = max(1.5, couponMaxCooldown * 0.8)
-            showToast("Faster coupons")
+            showToast(String(localized: "LURE recharges 20% faster"))
         case .willpower:
             willpowerMultiplier = max(0.4, willpowerMultiplier * 0.85)
-            showToast("Friend resists pitches better")
+            showToast(String(localized: "Clerks drain 15% slower"))
         case .budgetRefill:
             budget = min(startingBudget, budget + startingBudget * 0.12)
             publishHUD(force: true)
-            showToast("Budget topped up")
+            showToast(String(localized: "Budget topped up"))
         }
         AudioManager.shared.playSFX(.ui)
         Haptics.ui()
@@ -452,6 +461,11 @@ final class GameSession {
         } else {
             Haptics.lose()
         }
+
+        #if DEBUG
+        // Demo runs never touch saved progress, iCloud or Game Center.
+        if DemoMode.isActive { return }
+        #endif
 
         let store = StoreLevel.byId(storeId)
         let baseId = StoreLevel.baseId(from: storeId)
@@ -492,6 +506,7 @@ final class GameSession {
         if Double(value) > previous {
             UserDefaults.standard.set(Double(value), forKey: key)
             NSUbiquitousKeyValueStore.default.set(Double(value), forKey: key)
+            isNewBest = true
             bestScoresRevision += 1
         }
     }
@@ -501,6 +516,7 @@ final class GameSession {
         if seconds > previous {
             UserDefaults.standard.set(seconds, forKey: bestEndlessKey)
             NSUbiquitousKeyValueStore.default.set(seconds, forKey: bestEndlessKey)
+            isNewBest = true
             bestScoresRevision += 1
         }
     }
@@ -509,11 +525,11 @@ final class GameSession {
         if store.isEndless {
             let best = bestEndlessSeconds()
             guard best > 0 else { return nil }
-            return "Best \(formatClock(best))"
+            return String(localized: "Best \(formatClock(best))", comment: "Best score; the value is a time or a money amount")
         }
         let best = bestBudget(for: store.baseId)
         guard best > 0 else { return nil }
-        return String(format: "Best $%.2f", Double(best))
+        return String(localized: "Best \(formatMoney(best))", comment: "Best score; the value is a time or a money amount")
     }
 
     func formatClock(_ t: TimeInterval) -> String {
@@ -521,6 +537,11 @@ final class GameSession {
         let m = total / 60
         let s = total % 60
         return String(format: "%d:%02d", m, s)
+    }
+
+    /// The wallet is always in fictional dollars, whatever the player's region.
+    func formatMoney(_ amount: CGFloat) -> String {
+        String(format: "$%.2f", Double(amount))
     }
 
     func showToast(_ text: String) {

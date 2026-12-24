@@ -4,6 +4,45 @@ struct ContentView: View {
     @State private var session = GameSession()
     @Environment(\.scenePhase) private var scenePhase
 
+    #if DEBUG
+    private func startDemoIfRequested() {
+        switch DemoMode.screen {
+        case "hub": session.goLevelSelect()
+        case "settings": session.goSettings()
+        case "help": session.goHowToPlay()
+        case "title": session.goTitle()
+        case "intro": session.requestLoreIntroReplay()
+        case "difficulty":
+            session.goLevelSelect()
+            session.pendingStoreForDifficulty = StoreLevel.all[0]
+        default: break
+        }
+        guard let id = DemoMode.store, let store = StoreLevel.byId(id) else { return }
+        if DemoMode.screen == "tutorial" {
+            session.hasCompletedTutorial = false
+        } else {
+            // Registered defaults last for this launch only, so the real tutorial still shows later.
+            UserDefaults.standard.register(defaults: ["hasCompletedTutorial": true])
+        }
+        session.startStore(store)
+        Task {
+            try? await Task.sleep(for: .seconds(4))
+            switch DemoMode.screen {
+            case "won": session.endRun(won: true, storeId: store.id)
+            case "lost": session.endRun(won: false, storeId: store.id)
+            case "pause": session.togglePause()
+            case "upgrade":
+                session.presentUpgrades([
+                    UpgradeOffer(kind: .unlockWeapon, weapon: .barcodeLaser),
+                    UpgradeOffer(kind: .weaponLevel, weapon: store.startingWeapon),
+                    UpgradeOffer(kind: .willpower),
+                ])
+            default: break
+            }
+        }
+    }
+    #endif
+
     var body: some View {
         ZStack {
             Group {
@@ -47,10 +86,16 @@ struct ContentView: View {
             Haptics.prepare()
             GameCenterManager.shared.authenticate()
             GameControllerManager.shared.startMonitoring()
+            #if DEBUG
+            startDemoIfRequested()
+            #endif
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .inactive || phase == .background {
                 session.pauseForBackground()
+            }
+            if phase == .background {
+                AudioManager.shared.suspendSFX()
             }
         }
     }

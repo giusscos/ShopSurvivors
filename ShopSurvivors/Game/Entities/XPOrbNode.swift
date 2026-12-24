@@ -1,31 +1,28 @@
 import SpriteKit
 
+/// XP gem. Pooled by `GameScene`.
 final class XPOrbNode: SKSpriteNode {
-    let amount: Int
-    /// Seconds until the orb despawns if not collected.
-    var life: TimeInterval = 6.0
+    private(set) var amount = 0
+    /// Seconds until the gem despawns if not collected.
+    var life: TimeInterval = 0
 
-    init(amount: Int) {
-        self.amount = amount
-        let tex = SKTexture(imageNamed: "xp_orb")
-        tex.filteringMode = .nearest
-        super.init(texture: tex, color: .clear, size: CGSize(width: 22, height: 22))
+    init() {
+        super.init(texture: Sprites.texture("xp_orb"), color: .clear, size: CGSize(width: 20, height: 20))
         name = "xpOrb"
-        zPosition = 10
+        zPosition = Layer.pickup
+    }
 
-        let tag = SKLabelNode(fontNamed: "Menlo-Bold")
-        tag.text = "+\(amount) XP"
-        tag.fontSize = 9
-        tag.fontColor = SKColor(red: 0.3, green: 0.95, blue: 1.0, alpha: 1)
-        tag.verticalAlignmentMode = .bottom
-        tag.position = CGPoint(x: 0, y: 14)
-        tag.zPosition = 2
-        addChild(tag)
-
-        run(SKAction.sequence([
-            SKAction.scale(to: 1.2, duration: 0.07),
-            SKAction.scale(to: 1.0, duration: 0.07)
-        ]))
+    func drop(amount: Int, at point: CGPoint) {
+        self.amount = amount
+        life = 6.0
+        alpha = 1
+        position = point
+        // Bigger gems for tougher clerks, instead of a text label on every gem.
+        let side: CGFloat = amount >= 5 ? 26 : (amount >= 3 ? 21 : 17)
+        size = CGSize(width: side, height: side)
+        removeAllActions()
+        setScale(0.4)
+        run(.sequence([.scale(to: 1.25, duration: 0.09), .scale(to: 1, duration: 0.08)]))
     }
 
     @available(*, unavailable)

@@ -5,35 +5,16 @@ struct SettingsView: View {
     @State private var musicOn = AudioManager.shared.musicEnabled
     @State private var sfxOn = AudioManager.shared.sfxEnabled
     @State private var didReset = false
+    @State private var confirmReset = false
     @State private var didQueueTutorial = false
 
     var body: some View {
         ZStack {
-            Color(red: 0.07, green: 0.12, blue: 0.16)
+            Theme.backdrop
                 .ignoresSafeArea()
 
-            VStack(spacing: 0) {
-                ZStack {
-                    Text("SETTINGS")
-                        .font(.system(size: 15, weight: .black, design: .rounded))
-                        .foregroundStyle(Color(red: 0.2, green: 0.85, blue: 0.9))
-
-                    HStack {
-                        Button {
-                            AudioManager.shared.playSFX(.ui)
-                            Haptics.ui()
-                            session.leaveSettings()
-                        } label: {
-                            Label("Back", systemImage: "chevron.left")
-                                .font(.system(size: 12, weight: .semibold, design: .rounded))
-                                .foregroundStyle(.white.opacity(0.8))
-                        }
-                        Spacer(minLength: 0)
-                    }
-                }
-                .padding(.horizontal, 16)
-                .padding(.top, 8)
-                .padding(.bottom, 8)
+            VStack(spacing: 8) {
+                ScreenHeader(title: "SETTINGS") { session.leaveSettings() }
 
                 ScrollView {
                     VStack(alignment: .leading, spacing: 16) {
@@ -75,9 +56,9 @@ struct SettingsView: View {
                                     .onChange(of: session.showFPS) { _, _ in
                                         AudioManager.shared.playSFX(.ui)
                                     }
-                                Text("Shows FPS and scene node count in-game. Runs at up to \(UIScreen.main.maximumFramesPerSecond) Hz on this device.")
-                                    .font(.system(size: 11, weight: .medium, design: .rounded))
-                                    .foregroundStyle(.white.opacity(0.45))
+                                Text("Shows frame rate and scene details during a run.")
+                                    .font(.system(size: 12, weight: .medium, design: .rounded))
+                                    .foregroundStyle(.white.opacity(0.65))
                                     .fixedSize(horizontal: false, vertical: true)
                             }
 
@@ -89,7 +70,7 @@ struct SettingsView: View {
                                 } label: {
                                     settingsRow(
                                         title: "Run performance benchmark",
-                                        subtitle: "FPS under gameplay-like load: shelves, shove, pitch, combat"
+                                        subtitle: "Stress test with a full store"
                                     )
                                 }
                             }
@@ -128,7 +109,7 @@ struct SettingsView: View {
                                     Text("Joystick opacity")
                                         .font(.system(size: 14, weight: .semibold, design: .rounded))
                                     Spacer()
-                                    Text("\(Int((session.joystickOpacity * 100).rounded()))%")
+                                    Text(session.joystickOpacity, format: .percent.precision(.fractionLength(0)))
                                         .font(.system(size: 12, weight: .bold, design: .monospaced))
                                         .foregroundStyle(.white.opacity(0.7))
                                 }
@@ -178,21 +159,20 @@ struct SettingsView: View {
                             } label: {
                                 settingsRow(
                                     title: "How to Play",
-                                    subtitle: "Controls, LURE, XP, and how to win"
+                                    subtitle: "Controls, clerks and how to win"
                                 )
                             }
 
                             Button {
                                 AudioManager.shared.playSFX(.ui)
                                 Haptics.ui()
-                                session.resetUnlocks()
-                                didReset = true
+                                confirmReset = true
                             } label: {
                                 settingsRow(
                                     title: "Reset store unlocks",
                                     subtitle: didReset
                                         ? "Progress cleared — only the first store is open"
-                                        : "Locks Fashion, Grocery, and Endless again"
+                                        : "Locks every store except the first"
                                 )
                             }
                         }
@@ -207,15 +187,25 @@ struct SettingsView: View {
             }
             .padding(.horizontal, 8)
         }
+        .alert("Reset store unlocks?", isPresented: $confirmReset) {
+            Button("Cancel", role: .cancel) {}
+            Button("Reset", role: .destructive) {
+                session.resetUnlocks()
+                didReset = true
+            }
+        } message: {
+            Text("Only the first store will stay open. Your best scores are kept.")
+        }
         .onAppear {
             musicOn = AudioManager.shared.musicEnabled
             sfxOn = AudioManager.shared.sfxEnabled
         }
     }
 
-    private func settingsSection<Content: View>(_ title: String, @ViewBuilder content: () -> Content) -> some View {
+    private func settingsSection<Content: View>(_ title: LocalizedStringKey, @ViewBuilder content: () -> Content) -> some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text(title.uppercased())
+            Text(title)
+                .textCase(.uppercase)
                 .font(.system(size: 11, weight: .bold, design: .rounded))
                 .foregroundStyle(Color(red: 0.2, green: 0.85, blue: 0.9).opacity(0.85))
                 .tracking(0.6)
@@ -230,15 +220,15 @@ struct SettingsView: View {
         }
     }
 
-    private func settingsRow(title: String, subtitle: String) -> some View {
+    private func settingsRow(title: LocalizedStringKey, subtitle: LocalizedStringKey) -> some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
                 Text(title)
                     .font(.system(size: 14, weight: .bold, design: .rounded))
                     .foregroundStyle(.white)
                 Text(subtitle)
-                    .font(.system(size: 11, weight: .medium, design: .rounded))
-                    .foregroundStyle(.white.opacity(0.55))
+                    .font(.system(size: 12, weight: .medium, design: .rounded))
+                    .foregroundStyle(.white.opacity(0.7))
                     .fixedSize(horizontal: false, vertical: true)
             }
             Spacer(minLength: 8)

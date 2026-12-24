@@ -7,6 +7,7 @@ struct MallHubView: View {
     @State private var joystickVector: CGVector = .zero
     /// Remounts the joystick to cancel any in-progress drag when the picker opens/closes.
     @State private var joystickEpoch = 0
+    @State private var gameCenterTapped = false
 
     private var isDifficultyPickerOpen: Bool {
         session.pendingStoreForDifficulty != nil
@@ -26,110 +27,46 @@ struct MallHubView: View {
                 .ignoresSafeArea()
                 .id("\(session.unlockedStoreIndex)-\(session.mallCleared)-\(session.bestScoresRevision)")
 
-            VStack {
-                HStack {
-                    HStack(spacing: 8) {
-                        Button {
-                            AudioManager.shared.playSFX(.ui)
-                            Haptics.ui()
-                            session.goTitle()
-                        } label: {
-                            Label("Back", systemImage: "chevron.left")
-                                .font(.system(size: 14, weight: .semibold, design: .rounded))
-                                .foregroundStyle(.white)
-                                .padding(.horizontal, 12)
-                                .padding(.vertical, 8)
-                                .background(Color.black.opacity(0.45))
-                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                        }
-                        AudioMuteButtons(size: 36, cornerRadius: 8)
+            if !GameControllerManager.shared.isConnected && !GameControllerManager.shared.keyboardActive {
+                mallJoystick
+            }
+
+            VStack(spacing: 8) {
+                HStack(spacing: 8) {
+                    IconButton(systemName: "chevron.left", label: "Back") {
+                        Theme.tapFeedback()
+                        session.goTitle()
                     }
-
+                    AudioMuteButtons()
                     Spacer()
-
-                    Text("MALL CORRIDOR")
-                        .font(.system(size: 16, weight: .black, design: .rounded))
-                        .foregroundStyle(Color(red: 0.2, green: 0.85, blue: 0.9))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 8)
-                        .background(Color.black.opacity(0.4))
-                        .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-
-                    Spacer()
-
-                    HStack(spacing: 8) {
-                        Button {
-                            AudioManager.shared.playSFX(.ui)
-                            Haptics.ui()
-                            _ = GameCenterManager.shared.showDashboard()
-                        } label: {
-                            Image(systemName: GameCenterManager.shared.isAuthenticated ? "trophy.fill" : "trophy")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundStyle(.white)
-                                .frame(width: 36, height: 36)
-                                .background(Color.black.opacity(0.45))
-                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                        }
-                        .accessibilityLabel("Game Center")
-                        .accessibilityHint("Opens leaderboards and achievements")
-                        Button {
-                            AudioManager.shared.playSFX(.ui)
-                            Haptics.ui()
-                            session.goSettings()
-                        } label: {
-                            Image(systemName: "gearshape.fill")
-                                .font(.system(size: 14, weight: .bold))
-                                .foregroundStyle(.white)
-                                .frame(width: 36, height: 36)
-                                .background(Color.black.opacity(0.45))
-                                .clipShape(RoundedRectangle(cornerRadius: 8, style: .continuous))
-                        }
-                        .accessibilityLabel("Settings")
+                    IconButton(
+                        systemName: GameCenterManager.shared.isAuthenticated ? "trophy.fill" : "trophy",
+                        label: "Leaderboards and achievements"
+                    ) {
+                        Theme.tapFeedback()
+                        gameCenterTapped = true
+                        _ = GameCenterManager.shared.showDashboard()
                     }
-                }
-                .padding(.horizontal, 20)
-                .padding(.top, 12)
-
-                if let msg = GameCenterManager.shared.statusMessage, !GameCenterManager.shared.isAuthenticated {
-                    Text(msg)
-                        .font(.system(size: 11, weight: .medium, design: .rounded))
-                        .foregroundStyle(.white.opacity(0.65))
-                        .padding(.horizontal, 12)
-                        .padding(.vertical, 6)
-                        .background(Color.black.opacity(0.45))
-                        .clipShape(Capsule())
+                    IconButton(systemName: "gearshape.fill", label: "Settings") {
+                        Theme.tapFeedback()
+                        session.goSettings()
+                    }
                 }
 
                 Spacer()
 
-                HStack(alignment: .bottom) {
-                    if !GameControllerManager.shared.isConnected && !GameControllerManager.shared.keyboardActive, !session.joystickOnRight {
-                        mallJoystick
-                    }
-                    if session.joystickOnRight {
-                        Text(session.mallCleared
-                             ? "Walk into a door — Midnight Mall is open"
-                             : "Walk into a door to shop")
-                            .font(.system(size: 11, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.55))
-                            .padding(.leading, 24)
-                            .padding(.bottom, 24)
-                        Spacer()
-                        if !GameControllerManager.shared.isConnected && !GameControllerManager.shared.keyboardActive {
-                            mallJoystick
-                        }
-                    } else {
-                        Spacer()
-                        Text(session.mallCleared
-                             ? "Walk into a door — Midnight Mall is open"
-                             : "Walk into a door to shop")
-                            .font(.system(size: 11, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.55))
-                            .padding(.trailing, 24)
-                            .padding(.bottom, 24)
-                    }
-                }
+                Text(verbatim: hint)
+                    .font(Theme.font(14, .bold))
+                    .foregroundStyle(.white)
+                    .lineLimit(1)
+                    .minimumScaleFactor(0.7)
+                    .padding(.horizontal, 16)
+                    .padding(.vertical, 8)
+                    .hudPanel(cornerRadius: 18)
+                    .allowsHitTesting(false)
             }
+            .padding(.horizontal, 12)
+            .padding(.vertical, 10)
         }
         .onAppear {
             joystickVector = .zero
@@ -167,15 +104,28 @@ struct MallHubView: View {
         scene = s
     }
 
+    /// Game Center problems only matter after the player taps the trophy, so they share this line.
+    private var hint: String {
+        if gameCenterTapped, !GameCenterManager.shared.isAuthenticated,
+           let message = GameCenterManager.shared.statusMessage {
+            return message
+        }
+        return session.hubHint
+    }
+
     private var mallJoystick: some View {
-        VirtualJoystick(
-            vector: $joystickVector,
-            size: session.joystickSize,
-            locked: isDifficultyPickerOpen
-        )
-        .id(joystickEpoch)
-        .padding(session.joystickOnRight ? .trailing : .leading, 28)
-        .padding(.bottom, 16)
+        GeometryReader { geo in
+            VirtualJoystick(
+                vector: $joystickVector,
+                size: session.joystickSize,
+                onRight: session.joystickOnRight,
+                locked: isDifficultyPickerOpen
+            )
+            .id(joystickEpoch)
+            // Bottom strip only, so storefronts above stay tappable.
+            .frame(width: geo.size.width * 0.42, height: min(150, geo.size.height * 0.4))
+            .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: session.joystickOnRight ? .bottomTrailing : .bottomLeading)
+        }
         .opacity(session.joystickOpacity)
     }
 }

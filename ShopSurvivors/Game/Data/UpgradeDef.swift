@@ -12,23 +12,32 @@ enum UpgradeKind: String, CaseIterable, Identifiable {
 
     func title(weapon: WeaponKind? = nil) -> String {
         switch self {
-        case .unlockWeapon: "New: \(weapon?.displayName ?? "Weapon")"
-        case .weaponLevel: "Upgrade \(weapon?.displayName ?? "Weapon")"
-        case .moveSpeed: "Sneaker Speed"
-        case .couponCooldown: "Coupon Printer"
-        case .willpower: "Companion Willpower"
-        case .budgetRefill: "Rainy Day Fund"
+        case .unlockWeapon, .weaponLevel: weapon?.displayName ?? ""
+        case .moveSpeed: String(localized: "Sneaker Speed")
+        case .couponCooldown: String(localized: "Coupon Printer")
+        case .willpower: String(localized: "Iron Willpower")
+        case .budgetRefill: String(localized: "Rainy Day Fund")
         }
     }
 
     func blurb(weapon: WeaponKind? = nil) -> String {
         switch self {
-        case .unlockWeapon: weapon?.blurb ?? "Unlock a new auto-weapon"
-        case .weaponLevel: "Increase damage and fire rate"
-        case .moveSpeed: "+12% move speed"
-        case .couponCooldown: "−20% coupon cooldown"
-        case .willpower: "Clerks drain 15% slower"
-        case .budgetRefill: "Restore 12% of starting budget"
+        case .unlockWeapon: weapon?.blurb ?? ""
+        case .weaponLevel: String(localized: "More damage and faster attacks")
+        case .moveSpeed: String(localized: "+12% move speed")
+        case .couponCooldown: String(localized: "LURE recharges 20% faster")
+        case .willpower: String(localized: "Clerks drain 15% slower")
+        case .budgetRefill: String(localized: "Restore 12% of starting budget")
+        }
+    }
+
+    func iconName(weapon: WeaponKind? = nil) -> String {
+        switch self {
+        case .unlockWeapon, .weaponLevel: weapon?.spriteName ?? "coin"
+        case .moveSpeed: "icon_speed"
+        case .couponCooldown: "coupon"
+        case .willpower: "icon_willpower"
+        case .budgetRefill: "icon_budget"
         }
     }
 }

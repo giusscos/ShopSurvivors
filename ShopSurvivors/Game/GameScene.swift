@@ -20,19 +20,18 @@ final class GameScene: SKScene {
     private var interestPoints: [CGPoint] = []
     private var shelfRects: [CGRect] = []
     private var shelfGrid = SpatialGrid(cellSize: 128)
+    /// Shelf width scales per store; see `shelfSize`.
+    private let shelfFootprint = CGSize(width: 64, height: 32)
     private var clerkGrid = SpatialGrid(cellSize: 64)
     private var clerkUpdateParity = 0
-    private var nameTagsVisible = true
 
     private var spawnTimer: TimeInterval = 0
     private var weaponCooldowns: [WeaponKind: TimeInterval] = [:]
     private var elapsed: TimeInterval = 0
-    private var pitchBannerTimer: TimeInterval = 0
     private var cameraNode = SKCameraNode()
     private var shakeTime: TimeInterval = 0
 
-    private var priceAuraRing: SKShapeNode?
-    private var priceAuraRadius: CGFloat = 0
+    private var priceAuraRing: SKSpriteNode?
     private var aimGhost: SKNode?
     private var arenaSize = CGSize(width: 1400, height: 900)
     private var shoveSFXCooldown: TimeInterval = 0
@@ -49,6 +48,18 @@ final class GameScene: SKScene {
     private var clerkPool: [ClerkType: [ClerkNode]] = [:]
     private var bagPulsePool: [SKSpriteNode] = []
     private var laserConePool: [SKSpriteNode] = []
+    private var projectilePool: [ProjectileNode] = []
+    private var orbPool: [XPOrbNode] = []
+    private var fxPool: [SKSpriteNode] = []
+    private var activeFloaters = 0
+    private let maxFloaters = 18
+    private var companionBubble: SKSpriteNode?
+    /// Budget lost since the last "-$" popup over the friend.
+    private var unreportedDrain: CGFloat = 0
+    private var drainPopupTimer: TimeInterval = 0
+    private let friendMarker = SKNode()
+    private let friendMarkerArrow = SKSpriteNode(texture: FXTextures.arrow)
+    private let friendMarkerDisc = SKSpriteNode(texture: FXTextures.softCircle)
     private var separationParity = 0
     private weak var skView: SKView?
     private var fpsLastTime: TimeInterval = 0
@@ -64,7 +75,8 @@ final class GameScene: SKScene {
     }
 
     override func didMove(to view: SKView) {
-        backgroundColor = UIColor(store.floorColor)
+        backgroundColor = UIColor(store.wallColor)
+        Sprites.preload()
         physicsWorld.gravity = .zero
         isUserInteractionEnabled = true
         lastUpdateTime = 0
@@ -85,6 +97,8 @@ final class GameScene: SKScene {
         camera = cameraNode
         addChild(cameraNode)
         cameraNode.position = player.position
+        fitCamera()
+        buildFriendMarker()
 
         setupControllerHandlers()
         Haptics.prepare()
@@ -106,78 +120,31 @@ final class GameScene: SKScene {
         fpsAccum = 0
     }
 
+    override func didChangeSize(_ oldSize: CGSize) {
+        super.didChangeSize(oldSize)
+        fitCamera()
+    }
+
+    /// Tall screens (iPad, unfolded phones) zoom in instead of showing a tiny store.
+    private func fitCamera() {
+        guard size.height > 0 else { return }
+        let scale = min(1, 540 / size.height)
+        cameraNode.setScale(scale)
+        session?.cameraScale = scale
+    }
+
     private func buildArena() {
         interestPoints.removeAll()
         shelfRects.removeAll()
-        shelfGrid.clear()
         walkableInterestPoints.removeAll()
 
-        let floorTexture = makeFloorTexture()
-        let floor = SKSpriteNode(texture: floorTexture, size: arenaSize)
-        floor.zPosition = -10
-        worldNode.addChild(floor)
-
-        let shelfTarget = store.shelfCount
-        var placed = 0
-        var attempts = 0
-        while placed < shelfTarget && attempts < shelfTarget * 8 {
-            attempts += 1
-            let prop = SKSpriteNode(imageNamed: "prop_shelf")
-            prop.texture?.filteringMode = .nearest
-            let scale: CGFloat = store.id == "fashion" ? 0.9 : (store.id == "grocery" ? 1.15 : 1.0)
-            let shelfSize = CGSize(width: 56 * scale, height: 36 * scale)
-            prop.size = shelfSize
-            let pos: CGPoint
-            if store.id == "electronics" {
-                // Grid-ish aisles
-                let col = CGFloat((placed % 4) - 1) * 180 + CGFloat.random(in: -20...20)
-                let row = CGFloat((placed / 4) - 1) * 140 + CGFloat.random(in: -16...16)
-                pos = CGPoint(x: col, y: row)
-            } else {
-                pos = CGPoint(
-                    x: CGFloat.random(in: -arenaSize.width / 2 + 100...arenaSize.width / 2 - 100),
-                    y: CGFloat.random(in: -arenaSize.height / 2 + 100...arenaSize.height / 2 - 100)
-                )
-            }
-            if hypot(pos.x, pos.y) < 160 { continue }
-            prop.position = pos
-            prop.zPosition = -5
-            prop.color = UIColor(store.accentColor)
-            prop.colorBlendFactor = store.isEndless ? 0.4 : 0.25
-            worldNode.addChild(prop)
-            placed += 1
-
-            let inset: CGFloat = 4
-            let rect = CGRect(
-                x: pos.x - shelfSize.width / 2 + inset,
-                y: pos.y - shelfSize.height / 2 + inset,
-                width: shelfSize.width - inset * 2,
-                height: shelfSize.height - inset * 2
-            )
-            shelfRects.append(rect)
-            shelfGrid.insert(shelfRects.count - 1, at: CGPoint(x: rect.midX, y: rect.midY))
-
-            // Browse spots beside shelves (clear of collision boxes)
-            let sideSpots = [
-                CGPoint(x: pos.x, y: pos.y - 52),
-                CGPoint(x: pos.x, y: pos.y + 52),
-                CGPoint(x: pos.x - 50, y: pos.y),
-                CGPoint(x: pos.x + 50, y: pos.y),
-            ]
-            for spot in sideSpots.shuffled().prefix(2) {
-                let clamped = clampPoint(spot)
-                if isWalkable(clamped, radius: 14) {
-                    interestPoints.append(clamped)
-                }
-            }
-        }
+        worldNode.addChild(Sprites.floor(named: "floor_\(store.baseId)", covering: CGSize(width: arenaSize.width + 256, height: arenaSize.height + 256)))
+        buildWalls()
+        placeShelves()
 
         for _ in 0..<10 {
             for _ in 0..<8 {
-                let candidate = CGPoint(
-                    x: CGFloat.random(in: -arenaSize.width / 2 + 100...arenaSize.width / 2 - 100),
-                    y: CGFloat.random(in: -arenaSize.height / 2 + 100...arenaSize.height / 2 - 100)
-                )
+                let candidate = randomArenaPoint(margin: 100)
                 if isWalkable(candidate, radius: 14) {
                     interestPoints.append(candidate)
                     break
@@ -191,62 +158,107 @@ final class GameScene: SKScene {
             interestPoints.append(.zero)
         }
         walkableInterestPoints = interestPoints
-
-        let borderColor = UIColor(store.accentColor).withAlphaComponent(0.55)
-        let top = SKSpriteNode(color: borderColor, size: CGSize(width: arenaSize.width, height: 4))
-        top.position = CGPoint(x: 0, y: arenaSize.height / 2)
-        top.zPosition = -8
-        worldNode.addChild(top)
-        let bottom = SKSpriteNode(color: borderColor, size: CGSize(width: arenaSize.width, height: 4))
-        bottom.position = CGPoint(x: 0, y: -arenaSize.height / 2)
-        bottom.zPosition = -8
-        worldNode.addChild(bottom)
-        let right = SKSpriteNode(color: borderColor, size: CGSize(width: 4, height: arenaSize.height))
-        right.position = CGPoint(x: arenaSize.width / 2, y: 0)
-        right.zPosition = -8
-        worldNode.addChild(right)
-        let left = SKSpriteNode(color: borderColor, size: CGSize(width: 4, height: arenaSize.height))
-        left.position = CGPoint(x: -arenaSize.width / 2, y: 0)
-        left.zPosition = -8
-        worldNode.addChild(left)
+        shelfGrid.rebuild(count: shelfRects.count) { CGPoint(x: shelfRects[$0].midX, y: shelfRects[$0].midY) }
     }
 
-    /// Bake checkerboard / floor tiles into one texture to cut hundreds of scene nodes.
-    private func makeFloorTexture() -> SKTexture {
-        let size = arenaSize
-        let renderer = UIGraphicsImageRenderer(size: size)
-        let accent = UIColor(store.accentColor)
-        let tileTint = accent.withAlphaComponent(store.isEndless ? 0.25 : 0.16)
-        let floorTile = UIImage(named: "floor_tile")
-        let image = renderer.image { ctx in
-            UIColor(store.floorColor).setFill()
-            ctx.fill(CGRect(origin: .zero, size: size))
+    private func buildWalls() {
+        let wall = UIColor(store.wallColor)
+        let trim = UIColor(store.accentColor)
+        let halfW = arenaSize.width / 2, halfH = arenaSize.height / 2
+        let thickness: CGFloat = 400
 
-            let tileSize: CGFloat = 64
-            let cols = Int(ceil(size.width / tileSize))
-            let rows = Int(ceil(size.height / tileSize))
-            for r in 0..<rows {
-                for c in 0..<cols {
-                    let rect = CGRect(
-                        x: CGFloat(c) * tileSize,
-                        y: CGFloat(r) * tileSize,
-                        width: tileSize,
-                        height: tileSize
-                    )
-                    if (r + c) % 3 == 0 {
-                        floorTile?.draw(in: rect, blendMode: .normal, alpha: 0.55)
-                        tileTint.setFill()
-                        ctx.fill(rect)
-                    } else if (r + c) % 2 != 0 {
-                        accent.withAlphaComponent(0.08).setFill()
-                        ctx.fill(rect)
-                    }
+        func block(_ color: UIColor, _ rect: CGRect, z: CGFloat = Layer.wall) {
+            let node = SKSpriteNode(color: color, size: rect.size)
+            node.position = CGPoint(x: rect.midX, y: rect.midY)
+            node.zPosition = z
+            worldNode.addChild(node)
+        }
+        let full = arenaSize.width + thickness * 2
+        block(wall, CGRect(x: -full / 2, y: halfH, width: full, height: thickness))
+        block(wall, CGRect(x: -full / 2, y: -halfH - thickness, width: full, height: thickness))
+        block(wall, CGRect(x: -halfW - thickness, y: -halfH, width: thickness, height: arenaSize.height))
+        block(wall, CGRect(x: halfW, y: -halfH, width: thickness, height: arenaSize.height))
+        // Skirting board, and a soft shadow under the back wall.
+        block(trim, CGRect(x: -halfW, y: halfH, width: arenaSize.width, height: 10), z: Layer.wall + 1)
+        block(UIColor.black.withAlphaComponent(0.12), CGRect(x: -halfW, y: halfH - 12, width: arenaSize.width, height: 12), z: Layer.wall + 1)
+        block(trim, CGRect(x: -halfW - 6, y: -halfH, width: 6, height: arenaSize.height), z: Layer.wall + 1)
+        block(trim, CGRect(x: halfW, y: -halfH, width: 6, height: arenaSize.height), z: Layer.wall + 1)
+        block(trim, CGRect(x: -halfW, y: -halfH - 6, width: arenaSize.width, height: 6), z: Layer.wall + 1)
+
+        for x in stride(from: -halfW + 60, through: halfW - 60, by: 184) {
+            let plant = SKSpriteNode(texture: Sprites.texture("prop_plant"), size: CGSize(width: 42, height: 59.5))
+            plant.anchorPoint = CGPoint(x: 0.5, y: 0)
+            plant.position = CGPoint(x: x, y: halfH - 8)
+            plant.zPosition = Layer.wall + 2
+            worldNode.addChild(plant)
+        }
+    }
+
+    private func placeShelves() {
+        // Electronics is laid out in aisles; the other stores scatter their fixtures.
+        var aisleSlots: [CGPoint] = []
+        if store.baseId == "electronics" {
+            for row in -1...1 {
+                for column in -2...2 where !(row == 0 && column == 0) {
+                    aisleSlots.append(CGPoint(x: CGFloat(column) * 240, y: CGFloat(row) * 230))
                 }
             }
+            aisleSlots.shuffle()
         }
-        let texture = SKTexture(image: image)
-        texture.filteringMode = .linear
-        return texture
+
+        let scale: CGFloat = store.baseId == "grocery" ? 1.12 : 1
+        let footprint = CGSize(width: shelfFootprint.width * scale, height: shelfFootprint.height * scale)
+        let art = CGSize(width: 74 * scale, height: 62.9 * scale)
+        let texture = Sprites.texture("prop_\(store.baseId)")
+        var centers: [CGPoint] = []
+        var attempts = 0
+        while centers.count < store.shelfCount, attempts < store.shelfCount * 12 {
+            attempts += 1
+            let pos: CGPoint
+            if store.baseId == "electronics" {
+                guard let slot = aisleSlots.popLast() else { break }
+                pos = CGPoint(x: slot.x + .random(in: -20...20), y: slot.y + .random(in: -16...16))
+            } else {
+                pos = randomArenaPoint(margin: 100)
+            }
+            guard hypot(pos.x, pos.y) >= 160,
+                  !centers.contains(where: { abs($0.x - pos.x) < 130 && abs($0.y - pos.y) < 110 }) else { continue }
+            centers.append(pos)
+
+            let rect = CGRect(
+                x: pos.x - footprint.width / 2, y: pos.y - footprint.height / 2,
+                width: footprint.width, height: footprint.height
+            )
+            shelfRects.append(rect)
+
+            let prop = SKSpriteNode(texture: texture, size: art)
+            prop.anchorPoint = CGPoint(x: 0.5, y: 0)
+            prop.position = CGPoint(x: pos.x, y: rect.minY - 4)
+            prop.zPosition = Layer.standing(feetY: rect.minY)
+            let shadow = SKSpriteNode(texture: FXTextures.shadow, size: CGSize(width: art.width * 1.12, height: 26))
+            shadow.position = CGPoint(x: 0, y: 4)
+            shadow.zPosition = Layer.shadowOffset
+            prop.addChild(shadow)
+            worldNode.addChild(prop)
+
+            // Browse spots beside shelves (clear of collision boxes)
+            let sideSpots = [
+                CGPoint(x: pos.x, y: pos.y - 52),
+                CGPoint(x: pos.x, y: pos.y + 52),
+                CGPoint(x: pos.x - 58, y: pos.y),
+                CGPoint(x: pos.x + 58, y: pos.y),
+            ]
+            for spot in sideSpots.shuffled().prefix(2) {
+                interestPoints.append(clampPoint(spot))
+            }
+        }
+    }
+
+    private func randomArenaPoint(margin: CGFloat) -> CGPoint {
+        CGPoint(
+            x: .random(in: -arenaSize.width / 2 + margin...arenaSize.width / 2 - margin),
+            y: .random(in: -arenaSize.height / 2 + margin...arenaSize.height / 2 - margin)
+        )
     }
 
     private func spawnPlayerAndCompanion() {
@@ -261,6 +273,39 @@ final class GameScene: SKScene {
     }
 
     override func update(_ currentTime: TimeInterval) {
+        #if DEBUG
+        if DemoMode.isActive {
+            driveDemo()
+            let start = CACurrentMediaTime()
+            step(currentTime)
+            if DemoMode.stress { DemoMode.record(since: start, clerks: clerks.count, nodes: entityNode.children.count) }
+            return
+        }
+        #endif
+        step(currentTime)
+    }
+
+    #if DEBUG
+    /// Circles the friend, picks the first upgrade, and (in stress runs) keeps the store full.
+    private func driveDemo() {
+        guard let session, session.outcome == nil else { return }
+        let orbit = elapsed * 1.6
+        let goal = CGPoint(x: companion.position.x + cos(orbit) * 62, y: companion.position.y + sin(orbit) * 62)
+        session.moveVector = CGVector(dx: goal.x - player.position.x, dy: goal.y - player.position.y)
+        if session.isPausedForUpgrade, DemoMode.screen != "upgrade", let offer = session.upgradeOffers.first {
+            session.applyUpgrade(offer)
+        }
+        guard DemoMode.stress else { return }
+        session.budget = session.startingBudget
+        session.timeRemaining = 60
+        if session.weapons.count < WeaponKind.allCases.count {
+            session.weapons = WeaponKind.allCases.map { OwnedWeapon(kind: $0, level: 3) }
+        }
+        while clerks.count < 60 { spawnClerk(type: store.weightedClerk()) }
+    }
+    #endif
+
+    private func step(_ currentTime: TimeInterval) {
         guard let session, session.outcome == nil else { return }
         sampleFPS(currentTime: currentTime, session: session)
         if GameControllerManager.shared.isConnected {
@@ -308,12 +353,9 @@ final class GameScene: SKScene {
         }
         if !crowded || separationParity == 0 {
             separateClerks(rebuild: false)
-        } else {
-            // Off-frame: still clear pack flags so drain doesn't keep a stale bonus.
-            for clerk in clerks where clerk.hasPackNeighbor {
-                clerk.hasPackNeighbor = false
-            }
         }
+        // On skipped frames the pack flags keep last frame's value; clearing them here used to
+        // halve the Upseller's group bonus exactly when the store was crowded.
         pushClerksWithPlayer()
         updateBudgetDrain(dt: dt, session: session)
         updateSpawner(dt: dt, session: session)
@@ -323,7 +365,8 @@ final class GameScene: SKScene {
         updateCoupons(dt: dt, session: session)
         updateXPOrbs(dt: dt, session: session)
         updateCamera(dt: dt)
-        updatePitchBanner(dt: dt, session: session)
+        sortByDepth()
+        updateFriendMarker(session: session)
         syncAimGhost(session: session)
         handleCouponDeploy(session: session)
 
@@ -408,14 +451,6 @@ final class GameScene: SKScene {
             ghost.life = 999
             entityNode.addChild(ghost)
             aimGhost = ghost
-
-            let place = SKLabelNode(fontNamed: "Menlo-Bold")
-            place.text = "RELEASE TO DROP"
-            place.fontSize = 10
-            place.fontColor = .white
-            place.position = CGPoint(x: 0, y: 36)
-            place.zPosition = 5
-            ghost.addChild(place)
         }
         aimGhost?.position = target
     }
@@ -443,7 +478,6 @@ final class GameScene: SKScene {
         coupon.position = point
         entityNode.addChild(coupon)
         coupons.append(coupon)
-        session.showToast("LURE dropped — clerks will flock to it")
 
         for clerk in clerks {
             let dist = hypot(clerk.position.x - coupon.position.x, clerk.position.y - coupon.position.y)
@@ -535,7 +569,6 @@ final class GameScene: SKScene {
 
         if companion.browsePause > 0 {
             companion.browsePause -= dt
-            companion.setStatus("browsing…")
             companion.walk.update(sprite: companion, moving: false, facingDX: companion.facingDX, dt: dt)
             return
         }
@@ -565,7 +598,6 @@ final class GameScene: SKScene {
             }
         }
 
-        companion.setStatus("shopping…")
         companion.walk.update(sprite: companion, moving: true, facingDX: companion.facingDX, dt: dt)
     }
 
@@ -574,7 +606,6 @@ final class GameScene: SKScene {
         companion.browseTarget = pickCompanionInterestPoint()
         companion.stuckTimer = 0
         companion.lastProgressDist = .greatestFiniteMagnitude
-        companion.setStatus("browsing…")
         maybeCompanionChat()
     }
 
@@ -618,9 +649,9 @@ final class GameScene: SKScene {
         let afterY = companion.position
         let movedY = abs(afterY.y - previous.y)
 
-        if movedX >= movedY, movedX > 0.5 {
+        if movedX >= movedY, movedX > speed * 0.35 {
             companion.position = afterX
-        } else if movedY > 0.5 {
+        } else if movedY > speed * 0.35 {
             companion.position = afterY
         } else {
             companion.position = previous
@@ -630,10 +661,12 @@ final class GameScene: SKScene {
     private func maybeCompanionChat() {
         guard companion.chatCooldown <= 0 else { return }
         guard Double.random(in: 0...1) < 0.72 else { return }
+        // The friend goes quiet while being pitched, so the bubble never hides a clerk's line.
+        guard session?.isFriendUnderPressure != true else { return }
         guard let line = CompanionNode.shoppingLines.randomElement() else { return }
         companion.chatCooldown = TimeInterval.random(in: 3.5...6.5)
         if session?.reducedFX != true {
-            spawnCompanionChat(line, at: companion.position)
+            spawnCompanionChat(line)
         }
         AudioManager.shared.playSFX(.companion, volume: 0.65)
     }
@@ -701,8 +734,10 @@ final class GameScene: SKScene {
                 let previous = clerk.position
                 clerk.position.x += clerk.knockbackVelocity.dx * CGFloat(stepDt)
                 clerk.position.y += clerk.knockbackVelocity.dy * CGFloat(stepDt)
-                clerk.knockbackVelocity.dx *= 0.85
-                clerk.knockbackVelocity.dy *= 0.85
+                // Per-second decay: a flat 0.85 per frame halved every shove on 120 Hz screens.
+                let decay = CGFloat(pow(0.85, stepDt * 60))
+                clerk.knockbackVelocity.dx *= decay
+                clerk.knockbackVelocity.dy *= decay
                 let kvx = clerk.knockbackVelocity.dx
                 let kvy = clerk.knockbackVelocity.dy
                 if kvx * kvx + kvy * kvy < 25 {
@@ -784,7 +819,7 @@ final class GameScene: SKScene {
         let px = player.position.x
         let py = player.position.y
         // Reuse clerk grid from separation when available; rebuild if empty.
-        if clerkGrid.buckets.isEmpty, !clerks.isEmpty {
+        if clerkGrid.isEmpty, !clerks.isEmpty {
             clerkGrid.rebuild(count: clerks.count) { clerks[$0].position }
         }
         clerkGrid.forEachNearby(to: player.position, cellsRadius: 1) { index in
@@ -845,7 +880,7 @@ final class GameScene: SKScene {
                 pitchLine = clerk.clerkType.pitchLines.randomElement()
                 clerk.pitchCooldown = TimeInterval.random(in: 1.8...3.2)
                 if !session.reducedFX {
-                    spawnPitchLabel(pitchLine ?? "Sale!", at: clerk.position)
+                    if let pitchLine { spawnPitchBubble(pitchLine, over: clerk) }
                     // One short shake pulse per pitch — do not refresh every drain frame.
                     shakeTime = max(shakeTime, 0.14)
                 }
@@ -854,14 +889,10 @@ final class GameScene: SKScene {
             }
         }
 
+        session.isFriendUnderPressure = totalDrain > 0
+        reportDrain(totalDrain, dt: dt, session: session)
         if totalDrain > 0 {
             session.budget = max(0, session.budget - totalDrain)
-            if let line = pitchLine {
-                session.pitchBanner = line
-                pitchBannerTimer = 1.4
-                // Throttled — force HUD on every pitch rebuilt SpriteView's parent tree.
-                session.publishHUD()
-            }
             if session.budget <= 0 {
                 session.publishHUD(force: true)
                 session.endRun(won: false, storeId: store.id)
@@ -894,13 +925,10 @@ final class GameScene: SKScene {
         }
         entityNode.addChild(clerk)
         clerks.append(clerk)
-        refreshClerkNameTagsIfNeeded()
-        clerk.setNameTagHidden(!shouldShowClerkNameTags)
     }
 
     private func acquireClerk(type: ClerkType) -> ClerkNode {
-        if var pool = clerkPool[type], let clerk = pool.popLast() {
-            clerkPool[type] = pool
+        if let clerk = clerkPool[type]?.popLast() {
             clerk.prepareForReuse()
             return clerk
         }
@@ -911,19 +939,6 @@ final class GameScene: SKScene {
         clerk.prepareForReuse()
         clerk.removeFromParent()
         clerkPool[clerk.clerkType, default: []].append(clerk)
-    }
-
-    private var shouldShowClerkNameTags: Bool {
-        clerks.count < 24 && session?.reducedFX != true
-    }
-
-    private func refreshClerkNameTagsIfNeeded() {
-        let show = shouldShowClerkNameTags
-        guard show != nameTagsVisible else { return }
-        nameTagsVisible = show
-        for clerk in clerks {
-            clerk.setNameTagHidden(!show)
-        }
     }
 
     private func updateWeapons(dt: TimeInterval, session: GameSession) {
@@ -940,31 +955,23 @@ final class GameScene: SKScene {
         guard let owned = session.weapons.first(where: { $0.kind == .priceTags }) else {
             priceAuraRing?.removeFromParent()
             priceAuraRing = nil
-            priceAuraRadius = 0
             return
         }
         let radius = owned.kind.auraRadius(level: owned.level)
         if priceAuraRing == nil {
-            let ring = SKShapeNode(circleOfRadius: radius)
-            ring.strokeColor = SKColor(red: 0.35, green: 0.9, blue: 0.95, alpha: 0.55)
-            ring.lineWidth = 2
-            ring.fillColor = SKColor(red: 0.3, green: 0.85, blue: 0.95, alpha: 0.1)
-            ring.zPosition = 18
-            ring.name = "priceAura"
+            let ring = SKSpriteNode(texture: FXTextures.auraRing)
+            ring.color = SKColor(red: 0.05, green: 0.68, blue: 0.78, alpha: 1)
+            ring.colorBlendFactor = 1
+            ring.zPosition = Layer.ground
             entityNode.addChild(ring)
             priceAuraRing = ring
-            priceAuraRadius = radius
-            ring.run(SKAction.repeatForever(SKAction.sequence([
-                SKAction.fadeAlpha(to: 0.55, duration: 0.55),
-                SKAction.fadeAlpha(to: 0.9, duration: 0.55)
+            ring.run(.repeatForever(.rotate(byAngle: -.pi * 2, duration: 9)))
+            ring.run(.repeatForever(.sequence([
+                .fadeAlpha(to: 0.6, duration: 0.55),
+                .fadeAlpha(to: 0.95, duration: 0.55)
             ])))
-        } else if abs(priceAuraRadius - radius) > 0.5 {
-            priceAuraRing?.path = CGPath(
-                ellipseIn: CGRect(x: -radius, y: -radius, width: radius * 2, height: radius * 2),
-                transform: nil
-            )
-            priceAuraRadius = radius
         }
+        priceAuraRing?.size = CGSize(width: radius * 2, height: radius * 2)
         priceAuraRing?.position = player.position
     }
 
@@ -999,13 +1006,15 @@ final class GameScene: SKScene {
         case .receipts:
             let targets = nearestClerks(count: min(1 + owned.level / 2, 3))
             for target in targets {
-                let proj = ProjectileNode(weapon: .receipts, damage: dmg, life: 1.0, pierce: 1)
-                proj.position = player.position
+                let proj = projectilePool.popLast() ?? ProjectileNode()
                 let dx = target.position.x - player.position.x
                 let dy = target.position.y - player.position.y
                 let dist = max(1, hypot(dx, dy))
-                proj.velocity = CGVector(dx: dx / dist * 320, dy: dy / dist * 320)
-                proj.zRotation = atan2(dy, dx)
+                proj.launch(
+                    from: player.position,
+                    velocity: CGVector(dx: dx / dist * 320, dy: dy / dist * 320),
+                    damage: dmg
+                )
                 entityNode.addChild(proj)
                 projectiles.append(proj)
             }
@@ -1030,10 +1039,9 @@ final class GameScene: SKScene {
                     cone.alpha = 0.9
                 } else {
                     cone = SKSpriteNode(texture: FXTextures.softWedge, size: CGSize(width: range, height: farWidth))
-                    cone.color = SKColor(red: 1, green: 0.55, blue: 0.12, alpha: 1)
+                    cone.color = SKColor(red: 1, green: 0.22, blue: 0.2, alpha: 1)
                     cone.colorBlendFactor = 1
-                    cone.blendMode = .add
-                    cone.zPosition = 28
+                    cone.zPosition = Layer.effects
                     cone.anchorPoint = CGPoint(x: 0, y: 0.5)
                 }
                 cone.size = CGSize(width: range, height: farWidth)
@@ -1089,7 +1097,7 @@ final class GameScene: SKScene {
                     pulse.color = SKColor(red: 1, green: 0.65, blue: 0.25, alpha: 1)
                     pulse.colorBlendFactor = 1
                     pulse.alpha = 0.55
-                    pulse.zPosition = 24
+                    pulse.zPosition = Layer.effects
                 }
                 pulse.size = CGSize(width: radius * 2, height: radius * 2)
                 pulse.position = player.position
@@ -1126,7 +1134,7 @@ final class GameScene: SKScene {
     }
 
     private func ensureClerkGrid() {
-        if clerkGrid.buckets.isEmpty, !clerks.isEmpty {
+        if clerkGrid.isEmpty, !clerks.isEmpty {
             clerkGrid.rebuild(count: clerks.count) { clerks[$0].position }
         }
     }
@@ -1142,50 +1150,37 @@ final class GameScene: SKScene {
     }
 
     private func updateProjectiles(dt: TimeInterval) {
-        guard let session else {
-            projectiles.forEach { $0.removeFromParent() }
-            projectiles.removeAll()
-            return
-        }
-        let hitRadiusSq: CGFloat = 20 * 20
-        var writeIndex = 0
+        guard let session else { return }
+        let hitRadiusSq: CGFloat = 22 * 22
+        var kept = 0
         for proj in projectiles {
             proj.life -= dt
-            if proj.life <= 0 || proj.pierceLeft <= 0 {
-                proj.removeFromParent()
-                continue
+            proj.position.x += proj.velocity.dx * CGFloat(dt)
+            proj.position.y += proj.velocity.dy * CGFloat(dt)
+            proj.zRotation += CGFloat(dt) * 9
+            let at = proj.position
+            ensureClerkGrid()
+            var target: ClerkNode?
+            clerkGrid.forEachNearby(to: at) { index in
+                guard target == nil else { return }
+                let clerk = clerks[index]
+                let dx = clerk.position.x - at.x
+                let dy = clerk.position.y - at.y
+                if dx * dx + dy * dy < hitRadiusSq { target = clerk }
             }
-            if proj.weapon == .receipts {
-                proj.position.x += proj.velocity.dx * CGFloat(dt)
-                proj.position.y += proj.velocity.dy * CGFloat(dt)
-                let px = proj.position.x
-                let py = proj.position.y
-                ensureClerkGrid()
-                var hitClerkRef: ClerkNode?
-                clerkGrid.forEachNearby(to: proj.position, cellsRadius: 1) { index in
-                    guard hitClerkRef == nil, index < clerks.count else { return }
-                    let clerk = clerks[index]
-                    let dx = clerk.position.x - px
-                    let dy = clerk.position.y - py
-                    if dx * dx + dy * dy < hitRadiusSq {
-                        hitClerkRef = clerk
-                    }
-                }
-                if let clerk = hitClerkRef {
-                    hitClerk(clerk, damage: proj.damage, from: proj.position, session: session)
-                    proj.pierceLeft -= 1
-                }
+            if let target {
+                hitClerk(target, damage: proj.damage, from: at, session: session)
+                proj.pierceLeft -= 1
             }
-            if proj.pierceLeft > 0 && proj.life > 0 && proj.parent != nil {
-                projectiles[writeIndex] = proj
-                writeIndex += 1
+            if proj.pierceLeft > 0, proj.life > 0 {
+                projectiles[kept] = proj
+                kept += 1
             } else {
                 proj.removeFromParent()
+                projectilePool.append(proj)
             }
         }
-        if writeIndex < projectiles.count {
-            projectiles.removeLast(projectiles.count - writeIndex)
-        }
+        projectiles.removeLast(projectiles.count - kept)
     }
 
     private func updateCoupons(dt: TimeInterval, session: GameSession) {
@@ -1219,11 +1214,11 @@ final class GameScene: SKScene {
     private func updateXPOrbs(dt: TimeInterval, session: GameSession) {
         let magnetRange: CGFloat = 70 + CGFloat(session.playerLevel) * 4
         let magnetRangeSq = magnetRange * magnetRange
-        var keep: [XPOrbNode] = []
+        var kept = 0
         for orb in xpOrbs {
             orb.life -= dt
             if orb.life <= 0 {
-                orb.removeFromParent()
+                releaseOrb(orb)
                 continue
             }
             // Fade out in the last second so despawn is readable.
@@ -1240,17 +1235,22 @@ final class GameScene: SKScene {
                     AudioManager.shared.playSFX(.xp)
                     hitFeedbackCooldown = 0.05
                 }
-                orb.removeFromParent()
+                releaseOrb(orb)
+                continue
             } else if distSq < magnetRangeSq {
                 let dist = sqrt(distSq)
                 orb.position.x += dx / dist * 220 * CGFloat(dt)
                 orb.position.y += dy / dist * 220 * CGFloat(dt)
-                keep.append(orb)
-            } else {
-                keep.append(orb)
             }
+            xpOrbs[kept] = orb
+            kept += 1
         }
-        xpOrbs = keep
+        xpOrbs.removeLast(xpOrbs.count - kept)
+    }
+
+    private func releaseOrb(_ orb: XPOrbNode) {
+        orb.removeFromParent()
+        orbPool.append(orb)
     }
 
     private func hitClerk(
@@ -1268,6 +1268,10 @@ final class GameScene: SKScene {
         let kb = CGVector(dx: dx / dist * knockbackStrength, dy: dy / dist * knockbackStrength)
         let allowFlash = flash ?? (!session.reducedFX && clerks.count < 50)
         clerk.applyDamage(damage, knockback: kb, flash: allowFlash)
+        if allowFlash {
+            spawnFloater("\(Int(damage.rounded()))", at: CGPoint(x: clerk.position.x + .random(in: -8...8), y: clerk.position.y + 26),
+                         color: .white, size: 13)
+        }
 
         // One shared feedback window for SFX / haptics (aura/bag can hit 20+ clerks).
         if hitFeedbackCooldown <= 0 {
@@ -1289,14 +1293,16 @@ final class GameScene: SKScene {
         if idx < last { clerks[idx] = clerks[last] }
         clerks.removeLast()
         clerkGrid.clear()  // invalidate — removal changes indices, ensureClerkGrid rebuilds on next use
-        refreshClerkNameTagsIfNeeded()
         if defeatSFXCooldown <= 0 {
             AudioManager.shared.playSFX(.defeat)
             defeatSFXCooldown = 0.09
         }
 
-        let orb = XPOrbNode(amount: clerk.clerkType.xpReward)
-        orb.position = clerk.position
+        session.clerksDefeated += 1
+        spawnDefeatBurst(at: clerk.position, reducedFX: session.reducedFX)
+
+        let orb = orbPool.popLast() ?? XPOrbNode()
+        orb.drop(amount: clerk.clerkType.xpReward, at: clerk.position)
         entityNode.addChild(orb)
         xpOrbs.append(orb)
 
@@ -1304,8 +1310,9 @@ final class GameScene: SKScene {
         clerk.colorBlendFactor = 0
         clerk.run(SKAction.sequence([
             SKAction.group([
-                SKAction.fadeOut(withDuration: 0.12),
-                SKAction.scale(to: 0.3, duration: 0.12)
+                SKAction.fadeOut(withDuration: 0.16),
+                SKAction.scale(to: 0.3, duration: 0.16),
+                SKAction.rotate(byAngle: clerk.position.x < player.position.x ? 1.2 : -1.2, duration: 0.16)
             ]),
             SKAction.run { [weak self] in
                 self?.releaseClerk(clerk)
@@ -1320,7 +1327,7 @@ final class GameScene: SKScene {
         flash.colorBlendFactor = 1
         flash.alpha = 0.45
         flash.position = player.position
-        flash.zPosition = 45
+        flash.zPosition = Layer.effects
         entityNode.addChild(flash)
         flash.run(SKAction.sequence([
             SKAction.group([
@@ -1393,7 +1400,8 @@ final class GameScene: SKScene {
 
     private func updateCamera(dt: TimeInterval) {
         let target = player.position
-        let blend: CGFloat = 0.12
+        // Time-based so 60 Hz and 120 Hz screens feel the same.
+        let blend = 1 - CGFloat(pow(0.88, dt * 60))
         cameraNode.position.x += (target.x - cameraNode.position.x) * blend
         cameraNode.position.y += (target.y - cameraNode.position.y) * blend
 
@@ -1410,58 +1418,159 @@ final class GameScene: SKScene {
         session?.cameraWorldPosition = cameraNode.position
     }
 
-    private func updatePitchBanner(dt: TimeInterval, session: GameSession) {
-        if pitchBannerTimer > 0 {
-            pitchBannerTimer -= dt
-            if pitchBannerTimer <= 0 {
-                session.pitchBanner = ""
-                session.publishHUD()
-            }
+    // MARK: - Feedback
+
+    /// Drains `unreportedDrain` into a "-$4" popup over the friend about twice a second.
+    private func reportDrain(_ drain: CGFloat, dt: TimeInterval, session: GameSession) {
+        unreportedDrain += drain
+        drainPopupTimer -= dt
+        guard drainPopupTimer <= 0, unreportedDrain >= 1 else { return }
+        drainPopupTimer = 0.45
+        let amount = Int(unreportedDrain)
+        unreportedDrain -= CGFloat(amount)
+        spawnFloater("-$\(amount)", at: CGPoint(x: companion.position.x, y: companion.position.y + 34),
+                     color: UIColor(red: 1, green: 0.36, blue: 0.32, alpha: 1), size: 17)
+    }
+
+    private func acquireFX(_ texture: SKTexture, size: CGSize) -> SKSpriteNode {
+        let node = fxPool.popLast() ?? SKSpriteNode()
+        node.texture = texture
+        node.size = size
+        node.anchorPoint = CGPoint(x: 0.5, y: 0.5)
+        node.alpha = 1
+        node.zRotation = 0
+        node.colorBlendFactor = 0
+        node.setScale(1)
+        return node
+    }
+
+    /// Runs `action`, then returns the node to the pool.
+    private func play(_ node: SKSpriteNode, _ action: SKAction, then done: (() -> Void)? = nil) {
+        entityNode.addChild(node)
+        node.run(action) { [weak self, weak node] in
+            done?()
+            guard let node else { return }
+            node.removeFromParent()
+            self?.fxPool.append(node)
         }
     }
 
-    private func spawnPitchLabel(_ text: String, at position: CGPoint) {
+    private func spawnFloater(_ text: String, at point: CGPoint, color: UIColor, size: CGFloat) {
+        guard activeFloaters < maxFloaters else { return }
+        activeFloaters += 1
+        let texture = FXTextures.floating(text, color: color, size: size)
+        let node = acquireFX(texture, size: texture.size())
+        node.position = point
+        node.zPosition = Layer.text
+        node.setScale(0.6)
+        play(node, .sequence([
+            .group([.scale(to: 1.1, duration: 0.08), .moveBy(x: 0, y: 8, duration: 0.08)]),
+            .group([.moveBy(x: 0, y: 22, duration: 0.45), .sequence([.wait(forDuration: 0.25), .fadeOut(withDuration: 0.2)])])
+        ])) { [weak self] in self?.activeFloaters -= 1 }
+    }
+
+    private func spawnPitchBubble(_ text: String, over clerk: ClerkNode) {
         guard activePitchLabels < maxPitchLabels else { return }
         activePitchLabels += 1
-        let label = SKLabelNode(fontNamed: "Menlo-Bold")
-        label.text = text
-        label.fontSize = 14
-        label.fontColor = SKColor(red: 1, green: 0.85, blue: 0.3, alpha: 1)
-        label.position = CGPoint(x: position.x, y: position.y + 24)
-        label.zPosition = 40
-        entityNode.addChild(label)
-        label.run(SKAction.sequence([
-            SKAction.group([
-                SKAction.moveBy(x: 0, y: 30, duration: 0.8),
-                SKAction.fadeOut(withDuration: 0.8)
-            ]),
-            SKAction.run { [weak self] in
-                self?.activePitchLabels = max(0, (self?.activePitchLabels ?? 1) - 1)
-            },
-            SKAction.removeFromParent()
+        let texture = FXTextures.bubble(text, fill: UIColor(red: 1, green: 0.83, blue: 0.3, alpha: 1), textColor: FXTextures.ink)
+        let node = acquireFX(texture, size: texture.size())
+        node.anchorPoint = CGPoint(x: 0.5, y: 0)
+        node.position = CGPoint(x: clerk.position.x, y: clerk.position.y + 30)
+        node.zPosition = Layer.text - 10
+        node.setScale(0.5)
+        play(node, .sequence([
+            .scale(to: 1, duration: 0.1),
+            .moveBy(x: 0, y: 10, duration: 0.75),
+            .fadeOut(withDuration: 0.18)
+        ])) { [weak self] in self?.activePitchLabels -= 1 }
+    }
+
+    private func spawnCompanionChat(_ text: String) {
+        companionBubble?.removeFromParent()
+        let bubble = SKSpriteNode(texture: FXTextures.bubble(text, fill: .white, textColor: FXTextures.ink))
+        bubble.name = WalkAnimator.tagName
+        bubble.anchorPoint = CGPoint(x: 0.5, y: 0)
+        bubble.position = CGPoint(x: 0, y: 50)
+        bubble.zPosition = Layer.text - 90
+        // Attached to the friend so it follows them; start mirrored if they are facing left.
+        let facing: CGFloat = companion.xScale < 0 ? -1 : 1
+        bubble.xScale = facing
+        bubble.alpha = 0
+        companion.addChild(bubble)
+        companionBubble = bubble
+        bubble.run(.sequence([
+            .fadeIn(withDuration: 0.12), .wait(forDuration: 1.7), .fadeOut(withDuration: 0.25), .removeFromParent()
         ]))
     }
 
-    private func spawnCompanionChat(_ text: String, at position: CGPoint) {
-        let label = SKLabelNode(fontNamed: "Menlo-Bold")
-        label.text = text
-        label.fontSize = 12
-        label.fontColor = SKColor(red: 1.0, green: 0.72, blue: 0.55, alpha: 1)
-        label.position = CGPoint(x: position.x, y: position.y + 28)
-        label.zPosition = 41
-        entityNode.addChild(label)
-        label.setScale(0.85)
-        label.run(SKAction.sequence([
-            SKAction.group([
-                SKAction.scale(to: 1.05, duration: 0.12),
-                SKAction.moveBy(x: 0, y: 36, duration: 1.15)
-            ]),
-            SKAction.group([
-                SKAction.moveBy(x: 0, y: 10, duration: 0.35),
-                SKAction.fadeOut(withDuration: 0.35)
-            ]),
-            SKAction.removeFromParent()
-        ]))
+    /// Coins and a puff where a clerk was sent packing.
+    private func spawnDefeatBurst(at point: CGPoint, reducedFX: Bool) {
+        guard !reducedFX, activeFloaters < maxFloaters else { return }
+        let puff = acquireFX(FXTextures.softCircle, size: CGSize(width: 34, height: 34))
+        puff.position = point
+        puff.zPosition = Layer.effects
+        puff.alpha = 0.8
+        play(puff, .group([.scale(to: 1.7, duration: 0.22), .fadeOut(withDuration: 0.22)]))
+        // Fewer coins when the store is packed.
+        let coins = clerks.count < 30 ? 4 : 2
+        for i in 0..<coins {
+            let angle = CGFloat(i) / CGFloat(coins) * .pi * 2 + .random(in: -0.4...0.4)
+            let coin = acquireFX(Sprites.texture("coin"), size: CGSize(width: 11, height: 11))
+            coin.position = point
+            coin.zPosition = Layer.effects + 1
+            let out = SKAction.moveBy(x: cos(angle) * 26, y: sin(angle) * 18 + 12, duration: 0.2)
+            out.timingMode = .easeOut
+            let fall = SKAction.group([.moveBy(x: cos(angle) * 8, y: -16, duration: 0.2), .fadeOut(withDuration: 0.2)])
+            play(coin, .sequence([out, fall]))
+        }
+    }
+
+    // MARK: - Depth and friend marker
+
+    private func sortByDepth() {
+        player.zPosition = Layer.standing(feetY: player.position.y - 16)
+        companion.zPosition = Layer.standing(feetY: companion.position.y - 16)
+        for clerk in clerks {
+            clerk.zPosition = Layer.standing(feetY: clerk.position.y - 15)
+        }
+    }
+
+    /// Edge-of-screen marker pointing at the friend, who often wanders out of view.
+    private func buildFriendMarker() {
+        friendMarkerDisc.size = CGSize(width: 46, height: 46)
+        friendMarkerDisc.color = UIColor(red: 1, green: 0.55, blue: 0.25, alpha: 1)
+        friendMarkerDisc.colorBlendFactor = 1
+        friendMarkerDisc.zPosition = 0
+        let face = SKSpriteNode(texture: Sprites.texture("companion_idle"), size: CGSize(width: 24, height: 33))
+        face.zPosition = 1
+        friendMarkerArrow.zPosition = 1
+        friendMarker.addChild(friendMarkerDisc)
+        friendMarker.addChild(face)
+        friendMarker.addChild(friendMarkerArrow)
+        friendMarker.zPosition = Layer.overlay
+        friendMarker.isHidden = true
+        cameraNode.addChild(friendMarker)
+    }
+
+    private func updateFriendMarker(session: GameSession) {
+        let scale = cameraNode.xScale
+        let dx = (companion.position.x - cameraNode.position.x) / scale
+        let dy = (companion.position.y - cameraNode.position.y) / scale
+        let halfW = size.width / 2, halfH = size.height / 2
+        let visible = abs(dx) < halfW - 6 && abs(dy) < halfH - 6
+        friendMarker.isHidden = visible
+        guard !visible else { return }
+        // Keep clear of the notch and the HUD rows.
+        let t = min((halfW - 96) / max(abs(dx), 1), (halfH - 84) / max(abs(dy), 1))
+        friendMarker.position = CGPoint(x: dx * t, y: dy * t)
+        let angle = atan2(dy, dx)
+        friendMarkerArrow.position = CGPoint(x: cos(angle) * 34, y: sin(angle) * 34)
+        friendMarkerArrow.zRotation = angle
+        let pressured = session.isFriendUnderPressure
+        friendMarkerDisc.color = pressured
+            ? UIColor(red: 1, green: 0.25, blue: 0.25, alpha: 1)
+            : UIColor(red: 1, green: 0.6, blue: 0.28, alpha: 1)
+        friendMarker.setScale(pressured && !session.reducedFX ? 1 + 0.12 * abs(sin(elapsed * 9)) : 1)
     }
 
     private func clampToArena(_ node: SKNode) {

@@ -1,0 +1,6 @@
+• Pixel art totalmente nova
+• Combate mais fluido, sem travadas causadas pelo som
+• Novo joystick: arraste em qualquer ponto do seu lado
+• ISCA rápida: toque para soltar, arraste para mirar
+• Interface e menus mais claros
+• Agora em português e em mais oito idiomas

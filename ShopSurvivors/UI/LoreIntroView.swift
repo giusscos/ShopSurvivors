@@ -54,7 +54,7 @@ struct LoreIntroView: View {
 
             VStack(spacing: 0) {
                 HStack {
-                    Text("SHOP SURVIVORS")
+                    Text(verbatim: "SHOP SURVIVORS")
                         .font(.system(size: 11, weight: .black, design: .rounded))
                         .tracking(3)
                         .foregroundStyle(Color(red: 0.2, green: 0.85, blue: 0.9).opacity(0.7))
@@ -65,9 +65,9 @@ struct LoreIntroView: View {
                     } label: {
                         Text("Skip")
                             .font(.system(size: 13, weight: .semibold, design: .rounded))
-                            .foregroundStyle(.white.opacity(0.55))
-                            .padding(.horizontal, 12)
-                            .padding(.vertical, 6)
+                            .foregroundStyle(.white.opacity(0.8))
+                            .frame(minWidth: 64, minHeight: 44)
+                            .contentShape(Rectangle())
                     }
                 }
                 .padding(.horizontal, 24)
@@ -110,8 +110,8 @@ struct LoreIntroView: View {
                             }
 
                             Text(currentPage.caption)
-                                .font(.system(size: 12, weight: .medium, design: .rounded))
-                                .foregroundStyle(.white.opacity(0.72))
+                                .font(.system(size: 15, weight: .medium, design: .rounded))
+                                .foregroundStyle(.white.opacity(0.85))
                                 .multilineTextAlignment(.leading)
                                 .lineSpacing(2)
                                 .fixedSize(horizontal: false, vertical: true)
@@ -134,20 +134,10 @@ struct LoreIntroView: View {
                                 AudioManager.shared.playSFX(.ui)
                                 advance()
                             } label: {
-                                Text(isLastPage ? "ENTER THE MALL" : "NEXT")
-                                    .font(.system(size: 14, weight: .bold, design: .rounded))
-                                    .foregroundStyle(Color(red: 0.08, green: 0.15, blue: 0.18))
-                                    .frame(maxWidth: .infinity)
-                                    .padding(.vertical, 12)
-                                    .background(Color(red: 1.0, green: 0.55, blue: 0.25))
-                                    .clipShape(RoundedRectangle(cornerRadius: 10, style: .continuous))
+                                Text(isLastPage ? "ENTER THE MALL" : "Next").frame(maxWidth: .infinity)
                             }
+                            .buttonStyle(GameButtonStyle())
                             .disabled(isAdvancing)
-
-                            Text("or tap the panel")
-                                .font(.system(size: 10, weight: .medium, design: .rounded))
-                                .foregroundStyle(.white.opacity(0.35))
-                                .frame(maxWidth: .infinity)
                         }
                         .frame(width: sideTextWidth, alignment: .leading)
                         .opacity(appeared ? 1 : 0)
@@ -203,8 +193,8 @@ struct LoreIntroView: View {
 
 private struct LorePage {
     let chapter: String
-    let title: String
-    let caption: String
+    let title: LocalizedStringKey
+    let caption: LocalizedStringKey
     let kind: LorePanelKind
 }
 
@@ -332,26 +322,26 @@ private struct LorePanelArt: View {
                 .blur(radius: 12)
 
             HStack(spacing: 28) {
-                PixelSprite("player", scale: 3.2)
+                PixelSprite("player_idle", scale: 3.2)
                     .offset(y: actionPulse ? -4 : 2)
-                PixelSprite("companion", scale: 3.2)
+                PixelSprite("companion_idle", scale: 3.2)
                     .offset(y: actionPulse ? 2 : -4)
             }
             .offset(y: 8)
 
             mangaBubble("Let's go!", x: -90, y: -78)
-            mangaBubble("$ $ $", x: 95, y: -70, accent: true)
+            mangaBubble("\("$ $ $" as String)", x: 95, y: -70, accent: true)
         }
     }
 
     private var swarmScene: some View {
         ZStack {
-            PixelSprite("companion", scale: 2.8)
+            PixelSprite("companion_idle", scale: 2.8)
                 .offset(x: 70, y: 20)
                 .opacity(0.95)
 
             ForEach(0..<4, id: \.self) { i in
-                let names = ["clerk_pitcher", "clerk_closer", "clerk_sprinter", "clerk_upseller"]
+                let names = ["clerk_pitcher_idle", "clerk_closer_idle", "clerk_sprinter_idle", "clerk_upseller_idle"]
                 let offsets: [(CGFloat, CGFloat)] = [(-110, 10), (-55, -25), (-80, 45), (-20, 30)]
                 PixelSprite(names[i], scale: 2.4)
                     .offset(
@@ -360,7 +350,7 @@ private struct LorePanelArt: View {
                     )
             }
 
-            Text("−$")
+            Text(verbatim: "−$")
                 .font(.system(size: 28, weight: .black, design: .rounded))
                 .foregroundStyle(Color(red: 1.0, green: 0.35, blue: 0.35))
                 .offset(x: 120, y: actionPulse ? -50 : -40)
@@ -380,11 +370,11 @@ private struct LorePanelArt: View {
                 .offset(x: -30, y: 10)
                 .blur(radius: 8)
 
-            PixelSprite("clerk_pitcher", scale: 2.6)
+            PixelSprite("clerk_pitcher_idle", scale: 2.6)
                 .offset(x: actionPulse ? 55 : 35, y: actionPulse ? -15 : 5)
                 .rotationEffect(.degrees(actionPulse ? 18 : 6))
 
-            PixelSprite("player", scale: 3.0)
+            PixelSprite("player_idle", scale: 3.0)
                 .offset(x: -50, y: 15)
 
             PixelSprite("coupon", scale: 2.2)
@@ -411,14 +401,14 @@ private struct LorePanelArt: View {
                 .frame(width: 90, height: 90)
                 .offset(y: -50)
 
-            Text("0:00")
+            Text(verbatim: "0:00")
                 .font(.system(size: 22, weight: .black, design: .rounded))
                 .foregroundStyle(Color(red: 0.2, green: 0.85, blue: 0.9))
                 .offset(y: -50)
 
             HStack(spacing: 36) {
-                PixelSprite("player", scale: 2.8)
-                PixelSprite("companion", scale: 2.8)
+                PixelSprite("player_idle", scale: 2.8)
+                PixelSprite("companion_idle", scale: 2.8)
             }
             .offset(y: 45)
             .offset(y: actionPulse ? -3 : 3)
@@ -434,7 +424,7 @@ private struct LorePanelArt: View {
         }
     }
 
-    private func mangaBubble(_ text: String, x: CGFloat, y: CGFloat, accent: Bool = false) -> some View {
+    private func mangaBubble(_ text: LocalizedStringKey, x: CGFloat, y: CGFloat, accent: Bool = false) -> some View {
         Text(text)
             .font(.system(size: 12, weight: .black, design: .rounded))
             .foregroundStyle(accent ? Color(red: 0.08, green: 0.12, blue: 0.14) : .white)
@@ -466,7 +456,7 @@ private struct PixelSprite: View {
             .interpolation(.none)
             .resizable()
             .scaledToFit()
-            .frame(width: 28 * scale, height: 36 * scale)
+            .frame(width: 30 * scale, height: 41 * scale)
             .shadow(color: .black.opacity(0.35), radius: 2, y: 2)
     }
 }

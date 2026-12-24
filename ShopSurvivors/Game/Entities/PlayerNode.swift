@@ -6,24 +6,28 @@ final class PlayerNode: SKSpriteNode {
     let walk = WalkAnimator(baseName: "player")
 
     init() {
-        let tex = SKTexture(imageNamed: "player_idle")
-        tex.filteringMode = .nearest
-        super.init(texture: tex, color: .clear, size: CGSize(width: 36, height: 36))
+        super.init(texture: Sprites.texture("player_idle"), color: .clear, size: CGSize(width: 37, height: 50.9))
         name = "player"
-        zPosition = 20
-
-        let tag = SKLabelNode(fontNamed: "Menlo-Bold")
-        tag.text = "YOU"
-        tag.fontSize = 9
-        tag.fontColor = SKColor(red: 0.3, green: 0.9, blue: 0.95, alpha: 1)
-        tag.verticalAlignmentMode = .bottom
-        tag.position = CGPoint(x: 0, y: 20)
-        tag.zPosition = 2
-        addChild(tag)
+        anchorPoint = CGPoint(x: 0.5, y: 0.36)
+        addChild(Sprites.shadow(width: 32, y: -16))
+        addChild(ActorTag.make(String(localized: "YOU", comment: "Tag above the player's character. Keep very short."), color: UIColor(red: 0.45, green: 0.95, blue: 0.85, alpha: 1)))
     }
 
     @available(*, unavailable)
     required init?(coder aDecoder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
+    }
+}
+
+/// Name tag floating over the player and friend.
+@MainActor
+enum ActorTag {
+    static func make(_ text: String, color: UIColor) -> SKSpriteNode {
+        let tag = SKSpriteNode(texture: FXTextures.floating(text, color: color, size: 10))
+        tag.name = WalkAnimator.tagName
+        tag.position = CGPoint(x: 0, y: 40)
+        // Same layer as other text, whatever the actor's depth.
+        tag.zPosition = Layer.text - 100
+        return tag
     }
 }

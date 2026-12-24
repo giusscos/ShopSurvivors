@@ -65,21 +65,21 @@ final class GameCenterManager: NSObject {
                 } else if let error {
                     self.isAuthenticated = false
                     self.authFailed = true
-                    self.statusMessage = "Game Center unavailable. Scores stay on this device."
+                    self.statusMessage = String(localized: "Game Center unavailable. Scores stay on this device.")
                     gcLogger.warning("Game Center auth error: \(error.localizedDescription, privacy: .public)")
                 } else {
                     self.isAuthenticated = GKLocalPlayer.local.isAuthenticated
                     self.authFailed = !self.isAuthenticated
                     self.statusMessage = self.isAuthenticated
                         ? nil
-                        : "Sign in to Game Center to sync leaderboards."
+                        : String(localized: "Sign in to Game Center to sync leaderboards.")
                 }
             }
         }
     }
 
     func retryAuthentication() {
-        statusMessage = "Connecting to Game Center…"
+        statusMessage = String(localized: "Connecting to Game Center…")
         authFailed = false
         authenticate()
     }
@@ -163,7 +163,7 @@ final class GameCenterManager: NSObject {
     @discardableResult
     func showLeaderboard(storeId: String) -> Bool {
         guard GKLocalPlayer.local.isAuthenticated else {
-            statusMessage = "Sign in to Game Center to view leaderboards."
+            statusMessage = String(localized: "Sign in to Game Center to view leaderboards.")
             authFailed = true
             retryAuthentication()
             return false
@@ -178,7 +178,7 @@ final class GameCenterManager: NSObject {
     @discardableResult
     func showDashboard() -> Bool {
         guard GKLocalPlayer.local.isAuthenticated else {
-            statusMessage = "Sign in to Game Center to open the dashboard."
+            statusMessage = String(localized: "Sign in to Game Center to open the dashboard.")
             authFailed = true
             retryAuthentication()
             return false

@@ -11,28 +11,19 @@ enum WeaponKind: String, CaseIterable, Identifiable, Codable {
 
     var displayName: String {
         switch self {
-        case .priceTags: "Price Aura"
-        case .receipts: "Receipts"
-        case .barcodeLaser: "Barcode Laser"
-        case .shoppingBag: "Shopping Bag"
-        }
-    }
-
-    var shortLabel: String {
-        switch self {
-        case .priceTags: "AURA"
-        case .receipts: "RCP"
-        case .barcodeLaser: "LASER"
-        case .shoppingBag: "BAG"
+        case .priceTags: String(localized: "Price Aura")
+        case .receipts: String(localized: "Receipts")
+        case .barcodeLaser: String(localized: "Barcode Laser")
+        case .shoppingBag: String(localized: "Shopping Bag")
         }
     }
 
     var blurb: String {
         switch self {
-        case .priceTags: "Small damage ring around you"
-        case .receipts: "Fire paper projectiles at nearest clerks"
-        case .barcodeLaser: "Short-range barcode scan cone"
-        case .shoppingBag: "Pulse knockback around you"
+        case .priceTags: String(localized: "Small damage ring around you")
+        case .receipts: String(localized: "Fire paper projectiles at nearest clerks")
+        case .barcodeLaser: String(localized: "Short-range barcode scan cone")
+        case .shoppingBag: String(localized: "Pulse knockback around you")
         }
     }
 

@@ -2,9 +2,6 @@ import SwiftUI
 
 /// Compact music / SFX mute toggles for title and mall chrome.
 struct AudioMuteButtons: View {
-    var size: CGFloat = 40
-    var cornerRadius: CGFloat = 10
-
     @State private var musicOn = AudioManager.shared.musicEnabled
     @State private var sfxOn = AudioManager.shared.sfxEnabled
 
@@ -44,20 +41,12 @@ struct AudioMuteButtons: View {
     private func muteButton(
         systemName: String,
         isOn: Bool,
-        label: String,
+        label: LocalizedStringKey,
         action: @escaping () -> Void
     ) -> some View {
-        Button {
+        IconButton(systemName: systemName, label: label, dimmed: !isOn) {
             Haptics.ui()
             action()
-        } label: {
-            Image(systemName: systemName)
-                .font(.system(size: size * 0.375, weight: .bold))
-                .foregroundStyle(isOn ? .white : .white.opacity(0.45))
-                .frame(width: size, height: size)
-                .background(Color.black.opacity(0.45))
-                .clipShape(RoundedRectangle(cornerRadius: cornerRadius, style: .continuous))
         }
-        .accessibilityLabel(label)
     }
 }

@@ -1,0 +1,6 @@
+• All-new pixel art for characters, stores and the mall
+• Smoother combat, with sound no longer causing stutters
+• New joystick: drag anywhere on your side of the screen
+• Quick LURE: tap to drop, drag to aim
+• Clearer HUD, results and menus
+• Now in Spanish, French, German, Italian, Portuguese, Japanese, Korean and Chinese

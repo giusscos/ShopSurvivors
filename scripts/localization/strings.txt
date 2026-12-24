@@ -1,0 +1,203 @@
+# key | es | fr | de | it | pt-BR | ja | ko | zh-Hans | zh-Hant
+%@ is now level %lld|%1$@ sube al nivel %2$lld|%1$@ passe au niveau %2$lld|%1$@ ist jetzt Stufe %2$lld|%1$@ sale al livello %2$lld|%1$@ subiu para o nível %2$lld|%1$@がレベル%2$lldになった|%1$@ 레벨 %2$lld 달성|%1$@升至%2$lld级|%1$@升至%2$lld級
+%@, level %lld|%1$@, nivel %2$lld|%1$@, niveau %2$lld|%1$@, Stufe %2$lld|%1$@, livello %2$lld|%1$@, nível %2$lld|%1$@、レベル%2$lld|%1$@, 레벨 %2$lld|%1$@，%2$lld级|%1$@，%2$lld級
++12% move speed|+12 % de velocidad|+12 % de vitesse|+12 % Lauftempo|+12% di velocità|+12% de velocidade|移動速度+12%|이동 속도 +12%|移动速度 +12%|移動速度 +12%
+50% off!|¡Al 50 %!|-50 % !|50 % Rabatt!|Sconto del 50%!|50% off!|50%オフ！|50% 할인!|五折！|五折！
+Apple's standard EULA|EULA estándar de Apple|CLUF standard d'Apple|Apples Standard-EULA|EULA standard di Apple|EULA padrão da Apple|Apple標準の使用許諾契約|Apple 표준 EULA|Apple 标准许可协议|Apple 標準授權合約
+Applies this upgrade|Aplica esta mejora|Applique cette amélioration|Wendet dieses Upgrade an|Applica questo potenziamento|Aplica esta melhoria|この強化を適用します|이 업그레이드를 적용합니다|应用此升级|套用此升級
+Audio|Audio|Audio|Audio|Audio|Áudio|サウンド|오디오|声音|聲音
+BOOST|MEJORA|BONUS|BONUS|BONUS|BÔNUS|強化|강화|强化|強化
+BUDGET SAFE|PRESUPUESTO A SALVO|BUDGET INTACT|BUDGET SICHER|BUDGET AL SICURO|ORÇAMENTO SEGURO|予算は無事|예산 안전|预算安全|預算安全
+BUDGET SAVED!|¡PRESUPUESTO SALVADO!|BUDGET SAUVÉ !|BUDGET GERETTET!|BUDGET SALVO!|ORÇAMENTO SALVO!|予算を守った！|예산을 지켰다!|预算保住了！|預算保住了！
+BUY NOW!|¡COMPRA YA!|ACHETEZ !|JETZT KAUFEN!|COMPRA ORA!|COMPRE JÁ!|今すぐ購入！|지금 구매!|立即购买！|立即購買！
+Back|Atrás|Retour|Zurück|Indietro|Voltar|戻る|뒤로|返回|返回
+Barcode Laser|Láser de códigos|Laser code-barres|Barcode-Laser|Laser barcode|Laser de código|バーコードレーザー|바코드 레이저|条码激光|條碼雷射
+Beaten clerks drop XP gems. Collect them to choose upgrades.|Los vendedores derrotados sueltan gemas de XP. Recógelas para elegir mejoras.|Les vendeurs vaincus lâchent des gemmes d'XP. Ramasse-les pour choisir des améliorations.|Besiegte Verkäufer lassen XP-Steine fallen. Sammle sie, um Upgrades zu wählen.|I commessi sconfitti lasciano gemme XP. Raccoglile per scegliere i potenziamenti.|Vendedores derrotados soltam gemas de XP. Colete-as para escolher melhorias.|倒した店員はXPジェムを落とす。集めて強化を選ぼう。|쓰러진 점원은 XP 보석을 떨어뜨려요. 모아서 업그레이드를 고르세요.|被击败的店员会掉落经验宝石。收集它们来选择升级。|被擊敗的店員會掉落經驗寶石。收集它們來選擇升級。
+Best %@|Récord: %@|Record : %@|Rekord: %@|Record: %@|Recorde: %@|ベスト %@|최고 %@|最佳 %@|最佳 %@
+Budget|Presupuesto|Budget|Budget|Budget|Orçamento|予算|예산|预算|預算
+Budget %@, level %lld|Presupuesto %1$@, nivel %2$lld|Budget %1$@, niveau %2$lld|Budget %1$@, Stufe %2$lld|Budget %1$@, livello %2$lld|Orçamento %1$@, nível %2$lld|予算%1$@、レベル%2$lld|예산 %1$@, 레벨 %2$lld|预算%1$@，%2$lld级|預算%1$@，%2$lld級
+Budget left|Restante|Budget restant|Restbudget|Budget rimasto|Restante|残り予算|남은 예산|剩余预算|剩餘預算
+Budget topped up|Presupuesto recargado|Budget renfloué|Budget aufgefüllt|Budget ricaricato|Orçamento reforçado|予算を補充した|예산 보충 완료|预算已补充|預算已補充
+Budget? What budget?|¿Presupuesto? ¿Qué presupuesto?|Un budget ? Quel budget ?|Budget? Welches Budget?|Budget? Quale budget?|Orçamento? Que orçamento?|予算？なにそれ？|예산? 무슨 예산?|预算？什么预算？|預算？什麼預算？
+Bundle deal!|¡Oferta en pack!|Offre groupée !|Im Paket billiger!|Offerta combinata!|Promoção do combo!|セットでお得！|묶음 할인!|套装优惠！|組合優惠！
+Buy 2 get 1!|¡Compra 2 y llévate 3!|2 achetés, 1 offert !|2 kaufen, 1 gratis!|Paghi 2, prendi 3!|Leve 3, pague 2!|2つ買うと1つ無料！|2+1 행사!|买二送一！|買二送一！
+CH. %@|CAP. %@|CHAP. %@|KAP. %@|CAP. %@|CAP. %@|第%@話|%@화|第%@话|第%@話
+Cancel|Cancelar|Annuler|Abbrechen|Annulla|Cancelar|キャンセル|취소|取消|取消
+Choose Difficulty|Elige la dificultad|Choisis la difficulté|Schwierigkeit wählen|Scegli la difficoltà|Escolha a dificuldade|難易度を選ぶ|난이도 선택|选择难度|選擇難度
+Clear all three stores to unlock an endless run.|Supera las tres tiendas para desbloquear una partida infinita.|Termine les trois magasins pour débloquer une partie sans fin.|Schaffe alle drei Läden, um den Endlosmodus freizuschalten.|Completa i tre negozi per sbloccare una partita infinita.|Vença as três lojas para liberar uma partida infinita.|3つの店をすべてクリアするとエンドレスが解放される。|세 매장을 모두 클리어하면 무한 모드가 열려요.|通过全部三家店即可解锁无尽模式。|通過全部三家店即可解鎖無盡模式。
+Clerks beaten|Derrotados|Vendeurs vaincus|Besiegt|Commessi battuti|Derrotados|倒した店員|물리친 점원|击败店员|擊敗店員
+Clerks chase your friend and drain the budget when they get close.|Los vendedores persiguen a tu amiga y le vacían el presupuesto al acercarse.|Les vendeurs poursuivent ton amie et vident son budget dès qu'ils s'approchent.|Verkäufer jagen deine Freundin und leeren ihr Budget, wenn sie nahe kommen.|I commessi inseguono la tua amica e le svuotano il budget quando si avvicinano.|Os vendedores perseguem sua amiga e drenam o orçamento quando chegam perto.|店員は友だちを追いかけ、近づくと予算を減らしてくる。|점원은 친구를 쫓아와 가까워지면 예산을 깎아요.|店员会追赶你的朋友，靠近后会消耗预算。|店員會追趕你的朋友，靠近後會消耗預算。
+Clerks drain 15% slower|Los vendedores gastan un 15 % más lento|Les vendeurs vident le budget 15 % moins vite|Verkäufer leeren das Budget 15 % langsamer|I commessi consumano il budget il 15% più lentamente|Vendedores drenam 15% mais devagar|店員による予算の減りが15%遅くなる|점원의 예산 소모 속도 15% 감소|店员消耗预算的速度减慢15%|店員消耗預算的速度減慢15%
+Closer|Cerrador|Finisseur|Abschließer|Chiuditore|Fechador|クローザー|클로저|成交王|成交王
+Commission hunters close in.\nEvery pitch drains the wallet.|Los cazacomisiones se acercan.\nCada discurso vacía la cartera.|Les chasseurs de commissions approchent.\nChaque argumentaire vide le portefeuille.|Provisionsjäger rücken näher.\nJeder Spruch leert den Geldbeutel.|I cacciatori di provvigioni si avvicinano.\nOgni proposta svuota il portafoglio.|Os caçadores de comissão se aproximam.\nCada papo esvazia a carteira.|歩合ハンターが迫りくる。\nセールストークのたびに財布が軽くなる。|수당 사냥꾼들이 다가온다.\n권유를 들을 때마다 지갑이 얇아진다.|提成猎人步步逼近。\n每次推销都在掏空钱包。|抽成獵人步步逼近。\n每次推銷都在掏空錢包。
+Connecting to Game Center…|Conectando con Game Center…|Connexion à Game Center…|Verbindung mit Game Center …|Connessione a Game Center…|Conectando ao Game Center…|Game Centerに接続中…|Game Center에 연결 중…|正在连接 Game Center…|正在連線 Game Center…
+Controls|Controles|Commandes|Steuerung|Comandi|Controles|操作|조작|操作|操作
+Controls, clerks and how to win|Controles, vendedores y cómo ganar|Commandes, vendeurs et comment gagner|Steuerung, Verkäufer und Siegbedingungen|Comandi, commessi e come vincere|Controles, vendedores e como vencer|操作、店員、勝ち方|조작, 점원, 승리 방법|操作、店员与获胜方法|操作、店員與獲勝方法
+Coupon Printer|Impresora de cupones|Imprimante à coupons|Coupon-Drucker|Stampa-coupon|Impressora de cupons|クーポンプリンター|쿠폰 프린터|优惠券打印机|優惠券印表機
+Display|Pantalla|Affichage|Anzeige|Schermo|Tela|表示|화면|显示|顯示
+Do we already have this?|¿Esto ya lo tenemos?|On n'a pas déjà ça ?|Haben wir das schon?|Questo ce l'abbiamo già?|A gente já tem isso?|これ、もう持ってたっけ？|이거 이미 있던가?|这个我们是不是有了？|這個我們是不是有了？
+Drag anywhere on the joystick side to walk. Change hand in Settings.|Arrastra en el lado del joystick para caminar. Cambia de mano en Ajustes.|Glisse du côté du joystick pour marcher. Change de main dans Réglages.|Ziehe auf der Joystick-Seite, um zu laufen. Handseite in den Einstellungen ändern.|Trascina sul lato del joystick per camminare. Cambia mano in Impostazioni.|Arraste no lado do joystick para andar. Troque de mão em Ajustes.|スティック側をドラッグして歩く。左右は設定で変更できる。|조이스틱 쪽을 드래그해 걸어요. 설정에서 손을 바꿀 수 있어요.|在摇杆一侧拖动即可行走。可在设置中换手。|在搖桿一側拖曳即可行走。可在設定中換手。
+Drag anywhere on the left side of the screen to walk.|Arrastra en el lado izquierdo de la pantalla para caminar.|Glisse sur le côté gauche de l'écran pour marcher.|Ziehe auf der linken Bildschirmseite, um zu laufen.|Trascina sul lato sinistro dello schermo per camminare.|Arraste no lado esquerdo da tela para andar.|画面の左側をドラッグして歩こう。|화면 왼쪽을 드래그해 걸으세요.|在屏幕左侧拖动即可行走。|在螢幕左側拖曳即可行走。
+Drag anywhere on the right side of the screen to walk.|Arrastra en el lado derecho de la pantalla para caminar.|Glisse sur le côté droit de l'écran pour marcher.|Ziehe auf der rechten Bildschirmseite, um zu laufen.|Trascina sul lato destro dello schermo per camminare.|Arraste no lado direito da tela para andar.|画面の右側をドラッグして歩こう。|화면 오른쪽을 드래그해 걸으세요.|在屏幕右侧拖动即可行走。|在螢幕右側拖曳即可行走。
+Drains much more when other clerks are close.|Gasta mucho más con otros vendedores cerca.|Vide bien plus le budget quand d'autres vendeurs sont proches.|Zieht viel mehr ab, wenn andere Verkäufer nahe sind.|Consuma molto di più con altri commessi vicini.|Drena muito mais com outros vendedores por perto.|ほかの店員が近くにいると予算を大きく減らす。|다른 점원이 가까이 있으면 예산을 훨씬 많이 깎아요.|附近有其他店员时消耗大增。|附近有其他店員時消耗大增。
+Drop a LURE|Suelta un CEBO|Pose un LEURRE|Lege einen KÖDER|Lancia un'ESCA|Solte uma ISCA|おとりを置く|미끼 놓기|放置诱饵|放置誘餌
+Drops a coupon that distracts clerks|Suelta un cupón que distrae a los vendedores|Pose un coupon qui distrait les vendeurs|Legt einen Coupon ab, der Verkäufer ablenkt|Lascia un coupon che distrae i commessi|Solta um cupom que distrai os vendedores|店員の気をそらすクーポンを置く|점원의 주의를 끄는 쿠폰을 놓아요|放下一张吸引店员的优惠券|放下一張吸引店員的優惠券
+EASY|FÁCIL|FACILE|LEICHT|FACILE|FÁCIL|かんたん|쉬움|简单|簡單
+ENDLESS|INFINITO|SANS FIN|ENDLOS|INFINITO|INFINITO|エンドレス|무한|无尽|無盡
+ENTER THE MALL|ENTRAR|ENTRER|REIN INS CENTER|ENTRA|ENTRAR|モールに入る|쇼핑몰 입장|进入商场|進入商場
+Electronics Megamart|Mega Electrónica|Méga Électronique|Elektro-Megamarkt|Mega Elettronica|Mega Eletrônicos|メガ家電館|전자제품 메가마트|电器大卖场|電器大賣場
+Excuse me!|¡Disculpe!|Excusez-moi !|Entschuldigung!|Mi scusi!|Com licença!|すみません！|저기요!|打扰一下！|打擾一下！
+Extended warranty!|¡Garantía ampliada!|Extension de garantie !|Garantieverlängerung!|Garanzia estesa!|Garantia estendida!|延長保証は？|보증 연장!|延长保修！|延長保固！
+FIGHT BACK|CONTRAATACA|RIPOSTE|WEHR DICH|REAGISCI|REAJA|反撃|반격|反击|反擊
+FRIEND|AMIGA|AMIE|FREUNDIN|AMICA|AMIGA|友だち|친구|朋友|朋友
+Fashion Boutique|Boutique de Moda|Boutique de Mode|Modeboutique|Boutique di Moda|Boutique de Moda|ブティック|패션 부티크|时装精品店|時裝精品店
+Feedback|Respuesta|Sensations|Feedback|Feedback|Resposta|フィードバック|피드백|反馈|回饋
+Fight back|Contraataca|Riposte|Wehr dich|Reagisci|Reaja|反撃しよう|반격하기|反击|反擊
+Fire paper projectiles at nearest clerks|Dispara tickets a los vendedores más cercanos|Tire des tickets sur les vendeurs les plus proches|Schießt Kassenbons auf die nächsten Verkäufer|Spara scontrini ai commessi più vicini|Dispara recibos nos vendedores mais próximos|近くの店員にレシートを飛ばす|가까운 점원에게 영수증을 발사|向最近的店员发射小票|向最近的店員發射收據
+Flash sale!|¡Venta flash!|Vente flash !|Blitzangebot!|Offerta lampo!|Oferta relâmpago!|タイムセール！|반짝 세일!|限时抢购！|限時搶購！
+Free samples aren't free|Las muestras gratis no son gratis|Les échantillons gratuits ne le sont pas|Gratisproben sind nicht gratis|Gli assaggi gratis non sono gratis|Amostra grátis não é de graça|無料の試食ほど高いものはない|공짜 시식은 공짜가 아니다|免费试吃并不免费|免費試吃並不免費
+Game Center unavailable. Scores stay on this device.|Game Center no disponible. Las puntuaciones se guardan en este dispositivo.|Game Center indisponible. Les scores restent sur cet appareil.|Game Center nicht verfügbar. Punkte bleiben auf diesem Gerät.|Game Center non disponibile. I punteggi restano su questo dispositivo.|Game Center indisponível. As pontuações ficam neste aparelho.|Game Centerを利用できません。スコアはこのデバイスに保存されます。|Game Center를 사용할 수 없습니다. 점수는 이 기기에 저장됩니다.|Game Center 不可用。分数保存在本设备上。|Game Center 無法使用。分數保存在此裝置上。
+Got it|Entendido|Compris|Alles klar|Ho capito|Entendi|OK|알겠어요|知道了|知道了
+Grocery Warehouse|Súper Almacén|Hyper Épicerie|Lebensmittel-Lager|Maxi Alimentari|Atacadão|倉庫型スーパー|창고형 마트|仓储超市|倉儲超市
+HARD|DIFÍCIL|DIFFICILE|SCHWER|DIFFICILE|DIFÍCIL|むずかしい|어려움|困难|困難
+HOW TO PLAY|CÓMO SE JUEGA|COMMENT JOUER|SPIELANLEITUNG|COME SI GIOCA|COMO JOGAR|遊び方|게임 방법|玩法说明|玩法說明
+Haptics|Vibración|Vibrations|Haptik|Vibrazione|Vibração|触覚|햅틱|触感反馈|觸覺回饋
+Have budget left when the timer hits 0:00 to unlock the next store.|Llega a 0:00 con presupuesto para desbloquear la siguiente tienda.|Garde du budget jusqu'à 0:00 pour débloquer le magasin suivant.|Hab bei 0:00 noch Budget übrig, um den nächsten Laden freizuschalten.|Arriva a 0:00 con del budget per sbloccare il negozio successivo.|Chegue a 0:00 com orçamento para liberar a próxima loja.|0:00の時点で予算が残っていれば次の店が解放される。|0:00에 예산이 남아 있으면 다음 매장이 열려요.|倒计时到0:00时仍有预算，即可解锁下一家店。|倒數到0:00時仍有預算，即可解鎖下一家店。
+How to Play|Cómo se juega|Comment jouer|Spielanleitung|Come si gioca|Como jogar|遊び方|게임 방법|玩法说明|玩法說明
+How your data is handled|Cómo se tratan tus datos|Comment tes données sont traitées|Wie deine Daten behandelt werden|Come vengono trattati i tuoi dati|Como seus dados são tratados|データの取り扱いについて|데이터 처리 방식|你的数据如何处理|你的資料如何處理
+I need one more of these!|¡Necesito otro de estos!|Il m'en faut encore un !|Davon brauche ich noch eins!|Me ne serve un altro!|Preciso de mais um desses!|これ、もう1つ欲しい！|이거 하나 더 필요해!|这个我还要一个！|這個我還要一個！
+Iron Willpower|Voluntad de hierro|Volonté de fer|Eiserner Wille|Volontà di ferro|Vontade de ferro|鉄の意志|강철 의지|钢铁意志|鋼鐵意志
+It looks amazing on you|Te queda genial|Ça te va à ravir|Das steht dir super|Ti sta benissimo|Ficou incrível em você|とてもお似合いです|정말 잘 어울려요|你穿真好看|你穿真好看
+It's practically free!|¡Es casi gratis!|C'est presque gratuit !|Das ist fast geschenkt!|È praticamente gratis!|É praticamente de graça!|ほぼタダです！|거의 공짜예요!|跟白送一样！|跟免費一樣！
+Joystick hand|Mano del joystick|Main du joystick|Joystick-Seite|Mano del joystick|Mão do joystick|スティックの位置|조이스틱 위치|摇杆位置|搖桿位置
+Joystick opacity|Opacidad del joystick|Opacité du joystick|Joystick-Deckkraft|Opacità del joystick|Opacidade do joystick|スティックの不透明度|조이스틱 불투명도|摇杆不透明度|搖桿不透明度
+Joystick size|Tamaño del joystick|Taille du joystick|Joystick-Größe|Dimensione del joystick|Tamanho do joystick|スティックの大きさ|조이스틱 크기|摇杆大小|搖桿大小
+Just looking?|¿Solo mirando?|Vous regardez ?|Nur mal schauen?|Dai solo un'occhiata?|Só olhando?|見てるだけ？|구경만 하세요?|只是看看？|只是看看？
+L|G|G|L|G|G|L|L|大|大
+LEVEL UP!|¡SUBES DE NIVEL!|NIVEAU SUPÉRIEUR !|STUFENAUFSTIEG!|LIVELLO SUPERIORE!|SUBIU DE NÍVEL!|レベルアップ！|레벨 업!|升级！|升級！
+LOCKED|CERRADO|FERMÉ|GESPERRT|BLOCCATO|BLOQUEADA|ロック中|잠김|未解锁|未解鎖
+LURE|CEBO|LEURRE|KÖDER|ESCA|ISCA|おとり|미끼|诱饵|誘餌
+LURE recharges 20% faster|El CEBO se recarga un 20 % más rápido|Le LEURRE se recharge 20 % plus vite|KÖDER lädt 20 % schneller auf|L'ESCA si ricarica il 20% più in fretta|A ISCA recarrega 20% mais rápido|おとりの再使用が20%速くなる|미끼 재사용 속도 20% 증가|诱饵冷却加快20%|誘餌冷卻加快20%
+LV %lld|NV %lld|NV %lld|ST. %lld|LV %lld|NV %lld|LV %lld|LV %lld|%lld级|%lld級
+LV %lld → %lld|NV %1$lld → %2$lld|NV %1$lld → %2$lld|ST. %1$lld → %2$lld|LV %1$lld → %2$lld|NV %1$lld → %2$lld|LV %1$lld → %2$lld|LV %1$lld → %2$lld|%1$lld → %2$lld级|%1$lld → %2$lld級
+Last as long as you can|Aguanta todo lo que puedas|Tiens le plus longtemps possible|Halte so lange durch, wie du kannst|Resisti più che puoi|Aguente o máximo que puder|できるだけ長く耐えよう|최대한 오래 버티세요|坚持得越久越好|撐得越久越好
+Last one!|¡El último!|Le dernier !|Das letzte!|Ultimo pezzo!|Última peça!|ラスト1点！|마지막 하나!|最后一件！|最後一件！
+Leaderboard|Clasificación|Classement|Bestenliste|Classifica|Ranking|ランキング|순위표|排行榜|排行榜
+Leaderboards and achievements|Clasificaciones y logros|Classements et succès|Bestenlisten und Erfolge|Classifiche e obiettivi|Rankings e conquistas|ランキングと実績|순위표 및 업적|排行榜与成就|排行榜與成就
+Left|Izquierda|Gauche|Links|Sinistra|Esquerda|左|왼쪽|左|左
+Legal|Legal|Mentions légales|Rechtliches|Note legali|Jurídico|法的情報|법적 정보|法律信息|法律資訊
+Less budget · relentless spawn|Menos presupuesto · oleadas sin fin|Moins de budget · vagues sans répit|Weniger Budget · pausenloser Andrang|Meno budget · ondate continue|Menos orçamento · ondas sem trégua|予算少なめ・店員が続々|적은 예산 · 끝없는 점원|预算更少 · 店员不断|預算更少 · 店員不斷
+Let's go!|¡Vamos!|C'est parti !|Los geht's!|Andiamo!|Vamos lá!|スタート！|시작!|出发！|出發！
+Level|Nivel|Niveau|Stufe|Livello|Nível|レベル|레벨|等级|等級
+Level up|Sube de nivel|Monte de niveau|Stufe aufsteigen|Sali di livello|Suba de nível|レベルアップ|레벨 업|升级|升級
+Limited time!|¡Tiempo limitado!|Durée limitée !|Nur für kurze Zeit!|Tempo limitato!|Tempo limitado!|期間限定！|기간 한정!|限时优惠！|限時優惠！
+Locked. Clear the previous store first.|Bloqueada. Supera antes la tienda anterior.|Verrouillé. Termine d'abord le magasin précédent.|Gesperrt. Schaffe zuerst den vorherigen Laden.|Bloccato. Completa prima il negozio precedente.|Bloqueada. Vença a loja anterior primeiro.|ロック中。先に前の店をクリアしよう。|잠겨 있어요. 이전 매장을 먼저 클리어하세요.|未解锁。请先通过上一家店。|未解鎖。請先通過上一家店。
+Locks every store except the first|Bloquea todas las tiendas menos la primera|Verrouille tous les magasins sauf le premier|Sperrt alle Läden außer dem ersten|Blocca tutti i negozi tranne il primo|Bloqueia todas as lojas, exceto a primeira|最初の店以外をロックします|첫 매장을 제외한 모든 매장을 잠급니다|锁定除第一家外的所有店|鎖定除第一家外的所有店
+Look at that clearance!|¡Mira qué liquidación!|Regarde ces soldes !|Schau mal, Ausverkauf!|Guarda che svendita!|Olha essa liquidação!|見て、在庫一掃セール！|저 떨이 세일 좀 봐!|快看清仓大甩卖！|快看清倉大拍賣！
+M|M|M|M|M|M|M|M|中|中
+Max clerks|Máx. vendedores|Vendeurs max.|Max. Verkäufer|Max commessi|Máx. vendedores|最大店員数|최대 점원|店员上限|店員上限
+Meet the clerks|Conoce a los vendedores|Les vendeurs|Die Verkäufer|Ecco i commessi|Conheça os vendedores|店員図鑑|점원 소개|认识店员|認識店員
+Members save more!|¡Los socios ahorran más!|Prix membres !|Mitglieder sparen mehr!|I soci risparmiano!|Sócio paga menos!|会員ならもっとお得！|회원은 더 싸요!|会员更优惠！|會員更優惠！
+Midnight Mall|Mall de Medianoche|Mall de Minuit|Mitternachts-Mall|Mall di Mezzanotte|Shopping da Meia-Noite|真夜中のモール|한밤의 쇼핑몰|午夜商场|午夜商場
+More budget · fewer clerks|Más presupuesto · menos vendedores|Plus de budget · moins de vendeurs|Mehr Budget · weniger Verkäufer|Più budget · meno commessi|Mais orçamento · menos vendedores|予算多め・店員少なめ|넉넉한 예산 · 적은 점원|预算更多 · 店员更少|預算更多 · 店員更少
+More damage and faster attacks|Más daño y ataques más rápidos|Plus de dégâts et attaques plus rapides|Mehr Schaden und schnellere Angriffe|Più danni e attacchi più rapidi|Mais dano e ataques mais rápidos|ダメージと攻撃速度がアップ|피해량과 공격 속도 증가|伤害更高，攻击更快|傷害更高，攻擊更快
+Move|Muévete|Se déplacer|Bewegen|Muoviti|Mova-se|移動|이동|移动|移動
+Music|Música|Musique|Musik|Musica|Música|音楽|음악|音乐|音樂
+Mute music|Silenciar música|Couper la musique|Musik stummschalten|Disattiva musica|Silenciar música|音楽をオフ|음악 끄기|关闭音乐|關閉音樂
+Mute sound effects|Silenciar efectos|Couper les effets sonores|Soundeffekte stummschalten|Disattiva effetti sonori|Silenciar efeitos|効果音をオフ|효과음 끄기|关闭音效|關閉音效
+My cart needs this.|Mi carrito necesita esto.|Il me faut ça.|Das muss in den Wagen.|Questo va nel carrello.|Meu carrinho precisa disso.|カゴに入れなきゃ。|이건 카트에 담아야 해.|这个得放进购物车。|這個得放進購物車。
+NEW|NUEVO|NOUVEAU|NEU|NUOVO|NOVO|NEW|신규|新|新
+NEW BEST!|¡RÉCORD!|RECORD !|REKORD!|RECORD!|RECORDE!|新記録！|신기록!|新纪录！|新紀錄！
+NORMAL|NORMAL|NORMAL|NORMAL|NORMALE|NORMAL|ふつう|보통|普通|普通
+New weapon: %@|Arma nueva: %@|Nouvelle arme : %@|Neue Waffe: %@|Nuova arma: %@|Nova arma: %@|新しい武器：%@|새 무기: %@|新武器：%@|新武器：%@
+Next|Siguiente|Suivant|Weiter|Avanti|Avançar|次へ|다음|下一步|下一步
+Next Store|Siguiente tienda|Magasin suivant|Nächster Laden|Prossimo negozio|Próxima loja|次の店へ|다음 매장|下一家店|下一家店
+No closing time|Nunca cierra|Pas d'heure de fermeture|Kein Ladenschluss|Non chiude mai|Nunca fecha|閉店時間なし|폐점 시간 없음|永不打烊|永不打烊
+OPEN|ABIERTO|OUVERT|OFFEN|APERTO|ABERTA|営業中|영업 중|营业中|營業中
+Only the first store will stay open. Your best scores are kept.|Solo la primera tienda seguirá abierta. Se conservan tus récords.|Seul le premier magasin restera ouvert. Tes records sont conservés.|Nur der erste Laden bleibt offen. Deine Rekorde bleiben erhalten.|Resterà aperto solo il primo negozio. I tuoi record vengono conservati.|Só a primeira loja ficará aberta. Seus recordes serão mantidos.|最初の店だけが開いた状態になります。ベストスコアは残ります。|첫 매장만 열린 상태로 남습니다. 최고 기록은 유지됩니다.|只有第一家店保持开放。最佳成绩会保留。|只有第一家店保持開放。最佳成績會保留。
+Ooh, impulse buy!|¡Uy, un capricho!|Oh, un achat impulsif !|Oh, ein Spontankauf!|Uh, acquisto d'impulso!|Ui, compra por impulso!|おっ、衝動買い！|오, 충동구매!|哦，冲动消费！|哦，衝動購物！
+PAUSED|PAUSA|PAUSE|PAUSE|PAUSA|PAUSADO|ポーズ中|일시정지|已暂停|已暫停
+Pause|Pausa|Pause|Pause|Pausa|Pausar|ポーズ|일시정지|暂停|暫停
+Pick a deal|Elige una oferta|Choisis une offre|Wähle ein Angebot|Scegli un'offerta|Escolha uma oferta|お得な強化を選ぼう|혜택을 고르세요|选一项优惠|選一項優惠
+Pitcher|Charlatán|Baratineur|Schwätzer|Imbonitore|Tagarela|セールストーカー|호객꾼|推销员|推銷員
+Price Aura|Aura de precios|Aura de prix|Preis-Aura|Aura dei prezzi|Aura de preços|プライスオーラ|가격표 오라|价签光环|價籤光環
+Privacy Policy|Política de privacidad|Politique de confidentialité|Datenschutzrichtlinie|Informativa sulla privacy|Política de Privacidade|プライバシーポリシー|개인정보 처리방침|隐私政策|隱私權政策
+Progress|Progreso|Progression|Fortschritt|Progressi|Progresso|進行状況|진행 상황|进度|進度
+Progress cleared — only the first store is open|Progreso borrado: solo está abierta la primera tienda|Progression effacée : seul le premier magasin est ouvert|Fortschritt gelöscht – nur der erste Laden ist offen|Progressi azzerati: è aperto solo il primo negozio|Progresso apagado: só a primeira loja está aberta|進行状況をリセットしました（最初の店のみ営業中）|진행 상황 초기화됨 — 첫 매장만 열려 있음|进度已清除，仅第一家店开放|進度已清除，僅第一家店開放
+Protect the budget until the store closes.\nTimer hits zero with money left — you win.|Protege el presupuesto hasta el cierre.\nSi queda dinero al llegar a cero, ganas.|Protège le budget jusqu'à la fermeture.\nS'il reste de l'argent à zéro, c'est gagné.|Schütze das Budget bis Ladenschluss.\nIst bei null noch Geld übrig, gewinnst du.|Proteggi il budget fino alla chiusura.\nSe a zero restano soldi, hai vinto.|Proteja o orçamento até a loja fechar.\nSe sobrar dinheiro no zero, você vence.|閉店まで予算を守りきれ。\nタイマーがゼロでお金が残っていれば勝ち。|문을 닫을 때까지 예산을 지켜라.\n타이머가 0일 때 돈이 남으면 승리.|守住预算，直到打烊。\n倒计时归零时还有钱，你就赢了。|守住預算，直到打烊。\n倒數歸零時還有錢，你就贏了。
+Protect your friend|Protege a tu amiga|Protège ton amie|Beschütze deine Freundin|Proteggi la tua amica|Proteja sua amiga|友だちを守ろう|친구 지키기|保护朋友|保護朋友
+Protect your friend until time runs out|Protege a tu amiga hasta que acabe el tiempo|Protège ton amie jusqu'à la fin du temps|Beschütze deine Freundin, bis die Zeit um ist|Proteggi la tua amica fino allo scadere del tempo|Proteja sua amiga até o tempo acabar|時間切れまで友だちを守ろう|시간이 끝날 때까지 친구를 지키세요|在时间结束前保护朋友|在時間結束前保護朋友
+Protect your friend's budget from relentless sales pitches.|Protege el presupuesto de tu amiga de los vendedores más pesados.|Protège le budget de ton amie des vendeurs acharnés.|Schütze das Budget deiner Freundin vor aufdringlichen Verkäufern.|Proteggi il budget della tua amica dai commessi più insistenti.|Proteja o orçamento da sua amiga dos vendedores insistentes.|しつこいセールスから友だちの予算を守ろう。|끈질긴 판매 공세에서 친구의 예산을 지키세요.|保护朋友的预算，抵挡无休止的推销。|保護朋友的預算，抵擋無休止的推銷。
+Pulse knockback around you|Pulso que empuja a tu alrededor|Onde de choc qui repousse autour de toi|Druckwelle, die alle um dich wegstößt|Impulso che respinge intorno a te|Pulso que empurra ao seu redor|周囲の店員を弾き飛ばす|주변 점원을 밀쳐 내는 파동|击退你周围的店员|擊退你周圍的店員
+Queued — opens on your next store entry|En cola: se abrirá al entrar en una tienda|En attente : s'ouvrira à ta prochaine entrée en magasin|Vorgemerkt – öffnet sich beim nächsten Ladenbesuch|In coda: si apre al prossimo ingresso in negozio|Na fila: abre na próxima entrada em uma loja|予約済み：次に店に入ると表示されます|대기 중 — 다음 매장 입장 시 열립니다|已排队，下次进店时打开|已排入，下次進店時開啟
+Quit Store|Salir de la tienda|Quitter le magasin|Laden verlassen|Esci dal negozio|Sair da loja|店を出る|매장 나가기|离开商店|離開商店
+RUN OVER|FIN DE LA PARTIDA|PARTIE TERMINÉE|RUNDE VORBEI|PARTITA FINITA|FIM DA PARTIDA|ゲーム終了|게임 종료|本局结束|本局結束
+Rainy Day Fund|Fondo de emergencia|Fonds de secours|Notgroschen|Fondo emergenze|Reserva de emergência|もしもの蓄え|비상금|应急基金|應急基金
+Receipts|Tickets|Tickets|Kassenbons|Scontrini|Recibos|レシート|영수증|小票|收據
+Reduce motion & FX|Reducir movimiento y efectos|Réduire animations et effets|Bewegung und Effekte reduzieren|Riduci movimento ed effetti|Reduzir movimento e efeitos|動きと効果を減らす|움직임 및 효과 줄이기|减弱动态与特效|減少動態與特效
+Release to drop LURE|Suelta para lanzar el CEBO|Relâche pour poser le LEURRE|Loslassen, um den KÖDER abzulegen|Rilascia per lanciare l'ESCA|Solte para lançar a ISCA|離すとおとりを置く|손을 떼면 미끼를 놓아요|松手放下诱饵|放開以放下誘餌
+Replay opening story|Repetir la historia inicial|Revoir l'histoire d'introduction|Vorgeschichte erneut ansehen|Rivedi la storia iniziale|Rever a história inicial|オープニングをもう一度見る|오프닝 스토리 다시 보기|重看开场故事|重看開場故事
+Replay tutorial next run|Repetir el tutorial en la próxima partida|Revoir le tutoriel à la prochaine partie|Tutorial in der nächsten Runde zeigen|Ripeti il tutorial alla prossima partita|Repetir o tutorial na próxima partida|次のプレイでチュートリアルを表示|다음 게임에서 튜토리얼 다시 보기|下局重看教程|下局重看教學
+Reset|Restablecer|Réinitialiser|Zurücksetzen|Azzera|Redefinir|リセット|초기화|重置|重設
+Reset store unlocks|Restablecer tiendas desbloqueadas|Réinitialiser les magasins débloqués|Freigeschaltete Läden zurücksetzen|Azzera i negozi sbloccati|Redefinir lojas liberadas|店の解放状況をリセット|매장 잠금 해제 초기화|重置商店解锁|重設商店解鎖
+Reset store unlocks?|¿Restablecer tiendas desbloqueadas?|Réinitialiser les magasins débloqués ?|Freigeschaltete Läden zurücksetzen?|Azzerare i negozi sbloccati?|Redefinir lojas liberadas?|店の解放状況をリセットしますか？|매장 잠금 해제를 초기화할까요?|重置商店解锁？|重設商店解鎖？
+Restart|Reiniciar|Recommencer|Neu starten|Ricomincia|Reiniciar|最初から|다시 시작|重新开始|重新開始
+Restore 12% of starting budget|Recupera el 12 % del presupuesto inicial|Récupère 12 % du budget de départ|Stellt 12 % des Startbudgets wieder her|Recupera il 12% del budget iniziale|Recupera 12% do orçamento inicial|初期予算の12%を回復|시작 예산의 12% 회복|恢复初始预算的12%|恢復初始預算的12%
+Resume|Continuar|Reprendre|Fortsetzen|Riprendi|Continuar|再開|계속하기|继续|繼續
+Retry|Reintentar|Réessayer|Nochmal|Riprova|Tentar de novo|リトライ|재도전|重试|重試
+Right|Derecha|Droite|Rechts|Destra|Direita|右|오른쪽|右|右
+Run Again|Otra partida|Rejouer|Noch eine Runde|Gioca ancora|Jogar de novo|もう一度|한 판 더|再来一局|再來一局
+Run performance benchmark|Ejecutar prueba de rendimiento|Lancer le test de performances|Leistungstest starten|Esegui test delle prestazioni|Executar teste de desempenho|パフォーマンステストを実行|성능 벤치마크 실행|运行性能测试|執行效能測試
+S|P|P|S|P|P|S|S|小|小
+SALE DAY|DÍA DE REBAJAS|JOUR DE SOLDES|SCHLUSSVERKAUF|GIORNO DI SALDI|DIA DE LIQUIDAÇÃO|セール当日|세일 날|大促日|大特賣
+SETTINGS|AJUSTES|RÉGLAGES|EINSTELLUNGEN|IMPOSTAZIONI|AJUSTES|設定|설정|设置|設定
+SHOVE!|¡EMPUJÓN!|DU BALAI !|WEG DA!|SPINTA!|EMPURRÃO!|どいて！|밀치기!|推开！|推開！
+SURVIVE|SOBREVIVE|SURVIS|ÜBERLEBE|SOPRAVVIVI|SOBREVIVA|生き残れ|생존|生存|生存
+Settings|Ajustes|Réglages|Einstellungen|Impostazioni|Ajustes|設定|설정|设置|設定
+Shopping Bag|Bolsa de compra|Sac de courses|Einkaufstasche|Borsa della spesa|Sacola de compras|ショッピングバッグ|쇼핑백|购物袋|購物袋
+Short-range barcode scan cone|Cono de escaneo de corto alcance|Cône de scan à courte portée|Scan-Kegel mit kurzer Reichweite|Cono di scansione a corto raggio|Cone de leitura de curto alcance|近距離を扇状にスキャン|근거리 부채꼴 바코드 스캔|近距离锥形扫描|近距離錐形掃描
+Shove clerks away.\nDrop LURE coupons to pull them off your friend.|Aparta a los vendedores.\nLanza un CEBO para alejarlos de tu amiga.|Repousse les vendeurs.\nPose un LEURRE pour les éloigner de ton amie.|Schubs die Verkäufer weg.\nLocke sie mit einem KÖDER von deiner Freundin fort.|Spingi via i commessi.\nLancia un'ESCA per allontanarli dalla tua amica.|Empurre os vendedores.\nSolte uma ISCA para afastá-los da sua amiga.|店員を押しのけろ。\nおとりクーポンで友だちから引き離せ。|점원을 밀쳐 내라.\n미끼 쿠폰으로 친구에게서 떼어 내라.|推开店员。\n用诱饵优惠券把他们从朋友身边引开。|推開店員。\n用誘餌優惠券把他們從朋友身邊引開。
+Show diagnostics|Mostrar diagnóstico|Afficher les diagnostics|Diagnose anzeigen|Mostra diagnostica|Mostrar diagnóstico|診断情報を表示|진단 정보 표시|显示诊断信息|顯示診斷資訊
+Shows frame rate and scene details during a run.|Muestra los FPS y datos de la escena durante la partida.|Affiche les FPS et les détails de la scène en jeu.|Zeigt während der Runde Bildrate und Szenendetails.|Mostra FPS e dettagli della scena durante la partita.|Mostra a taxa de quadros e detalhes da cena na partida.|プレイ中にフレームレートなどを表示します。|게임 중 프레임 속도와 장면 정보를 표시합니다.|在游戏中显示帧率和场景信息。|在遊戲中顯示影格率和場景資訊。
+Shows the first-run coaching overlay again|Vuelve a mostrar la guía inicial|Affiche à nouveau le guide de départ|Zeigt die Einführung erneut|Mostra di nuovo la guida iniziale|Mostra de novo o guia inicial|初回ガイドをもう一度表示します|첫 안내를 다시 표시합니다|再次显示新手引导|再次顯示新手引導
+Sign here!|¡Firme aquí!|Signez ici !|Hier unterschreiben!|Firmi qui!|Assine aqui!|ここにサインを！|여기 서명하세요!|在这里签字！|在這裡簽名！
+Sign in to Game Center to open the dashboard.|Inicia sesión en Game Center para abrir el panel.|Connecte-toi à Game Center pour ouvrir le tableau de bord.|Melde dich bei Game Center an, um die Übersicht zu öffnen.|Accedi a Game Center per aprire la dashboard.|Entre no Game Center para abrir o painel.|ダッシュボードを開くにはGame Centerにサインインしてください。|대시보드를 열려면 Game Center에 로그인하세요.|登录 Game Center 以打开面板。|登入 Game Center 以打開面板。
+Sign in to Game Center to sync leaderboards.|Inicia sesión en Game Center para sincronizar las clasificaciones.|Connecte-toi à Game Center pour synchroniser les classements.|Melde dich bei Game Center an, um Bestenlisten zu synchronisieren.|Accedi a Game Center per sincronizzare le classifiche.|Entre no Game Center para sincronizar os rankings.|ランキングを同期するにはGame Centerにサインインしてください。|순위표를 동기화하려면 Game Center에 로그인하세요.|登录 Game Center 以同步排行榜。|登入 Game Center 以同步排行榜。
+Sign in to Game Center to view leaderboards.|Inicia sesión en Game Center para ver las clasificaciones.|Connecte-toi à Game Center pour voir les classements.|Melde dich bei Game Center an, um Bestenlisten zu sehen.|Accedi a Game Center per vedere le classifiche.|Entre no Game Center para ver os rankings.|ランキングを見るにはGame Centerにサインインしてください。|순위표를 보려면 Game Center에 로그인하세요.|登录 Game Center 以查看排行榜。|登入 Game Center 以查看排行榜。
+Skip|Saltar|Passer|Überspringen|Salta|Pular|スキップ|건너뛰기|跳过|略過
+Slow and tough, but drains the budget fast.|Lento y resistente, pero gasta el presupuesto muy rápido.|Lent et coriace, mais vide vite le budget.|Langsam und zäh, leert das Budget aber schnell.|Lento e tenace, ma svuota il budget in fretta.|Lento e resistente, mas drena o orçamento rápido.|遅くてタフ。予算を一気に減らす。|느리고 튼튼하지만 예산을 빠르게 깎아요.|又慢又硬，但消耗预算很快。|又慢又硬，但消耗預算很快。
+Small damage ring around you|Pequeño anillo de daño a tu alrededor|Petit anneau de dégâts autour de toi|Kleiner Schadensring um dich herum|Piccolo anello di danno intorno a te|Pequeno anel de dano ao seu redor|周囲に小さなダメージの輪を出す|주변에 작은 피해 고리 생성|身边的小型伤害光环|身邊的小型傷害光環
+Sneaker Speed|Zapatillas veloces|Baskets rapides|Sneaker-Tempo|Sneaker veloci|Tênis velozes|スニーカーダッシュ|스니커즈 스피드|疾速球鞋|疾速球鞋
+Sound Effects|Efectos de sonido|Effets sonores|Soundeffekte|Effetti sonori|Efeitos sonoros|効果音|효과음|音效|音效
+Sprinter|Velocista|Sprinteur|Sprinter|Velocista|Velocista|スプリンター|스프린터|飞毛腿|飛毛腿
+Standard challenge|Desafío estándar|Défi standard|Normale Herausforderung|Sfida standard|Desafio padrão|標準の難しさ|기본 난이도|标准挑战|標準挑戰
+Step %lld of %lld|Paso %1$lld de %2$lld|Étape %1$lld sur %2$lld|Schritt %1$lld von %2$lld|Passo %1$lld di %2$lld|Passo %1$lld de %2$lld|ステップ%1$lld/%2$lld|%2$lld단계 중 %1$lld단계|第%1$lld步，共%2$lld步|第%1$lld步，共%2$lld步
+Stores|Tiendas|Magasins|Läden|Negozi|Lojas|店一覧|매장|商店|商店
+Stress test with a full store|Prueba de estrés con la tienda llena|Test de charge avec un magasin bondé|Belastungstest mit vollem Laden|Stress test con il negozio pieno|Teste de estresse com a loja cheia|満員の店での負荷テスト|가득 찬 매장으로 부하 테스트|满店压力测试|滿店壓力測試
+THE PITCH|EL DISCURSO|LE BARATIN|DAS ANGEBOT|LA PROPOSTA|O PAPO|セールストーク|판매 공세|推销来袭|推銷來襲
+Tap LURE to drop a coupon that distracts clerks, or drag to aim it.|Toca CEBO para soltar un cupón que distrae a los vendedores, o arrastra para apuntar.|Touche LEURRE pour poser un coupon qui distrait les vendeurs, ou glisse pour viser.|Tippe auf KÖDER, um Verkäufer mit einem Coupon abzulenken, oder ziehe zum Zielen.|Tocca ESCA per lasciare un coupon che distrae i commessi, o trascina per mirare.|Toque em ISCA para soltar um cupom que distrai os vendedores ou arraste para mirar.|「おとり」をタップすると店員の気をそらすクーポンを置く。ドラッグで狙える。|미끼를 탭하면 점원의 주의를 끄는 쿠폰을 놓고, 드래그하면 조준해요.|点按“诱饵”放下吸引店员的优惠券，拖动可瞄准。|點按「誘餌」放下吸引店員的優惠券，拖曳可瞄準。
+Tap a store or walk into its door|Toca una tienda o entra por su puerta|Touche un magasin ou passe sa porte|Tippe auf einen Laden oder geh durch die Tür|Tocca un negozio o entra dalla porta|Toque em uma loja ou entre pela porta|店をタップするか、ドアから入ろう|매장을 탭하거나 문으로 들어가세요|点按商店，或走进店门|點按商店，或走進店門
+Terms of Service|Condiciones del servicio|Conditions d'utilisation|Nutzungsbedingungen|Termini di servizio|Termos de Serviço|利用規約|서비스 약관|服务条款|服務條款
+The basics|Lo básico|Les bases|Grundlagen|Le basi|O básico|基本|기본|基础|基礎
+The most common threat. Never stops pitching.|La amenaza más común. Nunca deja de vender.|La menace la plus courante. N'arrête jamais son baratin.|Die häufigste Gefahr. Hört nie auf zu reden.|La minaccia più comune. Non smette mai di proporre.|A ameaça mais comum. Nunca para de oferecer.|いちばんよくいる店員。売り込みが止まらない。|가장 흔한 위협. 권유를 멈추지 않아요.|最常见的威胁，推销个不停。|最常見的威脅，推銷個不停。
+This is so cool!|¡Cómo mola esto!|C'est trop cool !|Das ist so cool!|Che figata!|Que demais!|これ、すごくいい！|이거 진짜 멋지다!|这个太酷了！|這個太酷了！
+This matches everything!|¡Pega con todo!|Ça va avec tout !|Das passt zu allem!|Sta bene con tutto!|Combina com tudo!|何にでも合う！|어디에나 어울려!|这个百搭！|這個百搭！
+Time|Tiempo|Temps|Zeit|Tempo|Tempo|時間|시간|时间|時間
+Tip: stay near your friend and drop a LURE when clerks crowd in.|Consejo: quédate cerca de tu amiga y suelta un CEBO cuando se junten los vendedores.|Astuce : reste près de ton amie et pose un LEURRE quand les vendeurs affluent.|Tipp: Bleib bei deiner Freundin und leg einen KÖDER, wenn es eng wird.|Consiglio: resta vicino alla tua amica e lancia un'ESCA quando i commessi si accalcano.|Dica: fique perto da sua amiga e solte uma ISCA quando os vendedores cercarem.|ヒント：友だちのそばにいて、店員が集まったらおとりを置こう。|팁: 친구 곁에 머물다가 점원이 몰리면 미끼를 놓으세요.|提示：待在朋友身边，店员聚集时放下诱饵。|提示：待在朋友身邊，店員聚集時放下誘餌。
+Treat yourself!|¡Date un capricho!|Faites-vous plaisir !|Gönn dir was!|Concediti un regalo!|Você merece!|自分へのご褒美に！|나를 위한 선물!|犒劳一下自己！|犒賞一下自己！
+Two is better than one!|¡Dos mejor que uno!|Deux, c'est mieux !|Zwei sind besser als eins!|Due è meglio di uno!|Dois é melhor que um!|1つより2つ！|하나보다 둘!|两件更划算！|兩件更划算！
+Unlocked: %@|Desbloqueada: %@|Débloqué : %@|Freigeschaltet: %@|Sbloccato: %@|Liberada: %@|解放：%@|잠금 해제: %@|已解锁：%@|已解鎖：%@
+Unmute music|Activar música|Activer la musique|Musik einschalten|Attiva musica|Ativar música|音楽をオン|음악 켜기|开启音乐|開啟音樂
+Unmute sound effects|Activar efectos|Activer les effets sonores|Soundeffekte einschalten|Attiva effetti sonori|Ativar efeitos|効果音をオン|효과음 켜기|开启音效|開啟音效
+Upseller|Liante|Surenchérisseur|Aufschwatzer|Rilanciatore|Empurrador|アップセラー|업셀러|加购专家|加購專家
+Very quick and easy to knock out.|Muy rápido y fácil de derrotar.|Très rapide et facile à mettre K.-O.|Sehr schnell und leicht zu besiegen.|Velocissimo e facile da stendere.|Muito rápido e fácil de derrubar.|とても速いが、倒しやすい。|아주 빠르지만 쉽게 쓰러져요.|速度极快，但一碰就倒。|速度極快，但一碰就倒。
+WALLET WIPED|CARTERA VACÍA|PORTEFEUILLE VIDE|GELDBEUTEL LEER|PORTAFOGLIO VUOTO|CARTEIRA ZERADA|財布が空っぽ|지갑이 텅 비었다|钱包空了|錢包空了
+Wait!|¡Espere!|Attendez !|Moment!|Aspetti!|Espere!|待って！|잠깐만요!|等一下！|等一下！
+Warranty pushers inbound|Llegan los vendegarantías|Les vendeurs de garanties arrivent|Garantie-Verkäufer im Anmarsch|Arrivano i venditori di garanzie|Lá vêm os vendedores de garantia|延長保証の売り込みに注意|보증 판매원 접근 중|保修推销员来袭|保固推銷員來襲
+Watch the manga intro again|Vuelve a ver la intro manga|Revoir l'intro manga|Manga-Intro erneut ansehen|Rivedi l'intro manga|Veja a introdução em mangá de novo|マンガのイントロをもう一度見る|만화 인트로를 다시 봅니다|再看一遍漫画开场|再看一遍漫畫開場
+Win the run|Gana la partida|Gagne la partie|Gewinne die Runde|Vinci la partita|Vença a partida|勝利条件|승리하기|赢得本局|贏得本局
+Wow, 50% off!|¡Hala, al 50 %!|Waouh, -50 % !|Wow, 50 % Rabatt!|Wow, metà prezzo!|Uau, 50% off!|わあ、50%オフ！|우와, 50% 할인!|哇，五折！|哇，五折！
+YOU|TÚ|TOI|DU|TU|VOCÊ|自分|나|你|你
+Your friend browses on their own. Clerks that get close drain the budget.|Tu amiga curiosea sola. Los vendedores que se acercan gastan su presupuesto.|Ton amie flâne toute seule. Les vendeurs trop proches vident son budget.|Deine Freundin stöbert allein. Verkäufer in ihrer Nähe leeren das Budget.|La tua amica gira da sola. I commessi vicini le svuotano il budget.|Sua amiga passeia sozinha. Vendedores próximos drenam o orçamento.|友だちは勝手に見て回る。近づいた店員が予算を減らす。|친구는 알아서 둘러봐요. 가까이 온 점원이 예산을 깎아요.|朋友会自己闲逛。靠近的店员会消耗预算。|朋友會自己閒逛。靠近的店員會消耗預算。
+Your friend walks into the mall with a full budget.\nThe clerks can smell it.|Tu amiga entra en el centro comercial con la cartera llena.\nLos vendedores lo huelen.|Ton amie entre dans la galerie avec un budget plein.\nLes vendeurs le sentent.|Deine Freundin betritt das Center mit vollem Budget.\nDie Verkäufer riechen es.|La tua amica entra nel centro commerciale col budget pieno.\nI commessi ne sentono l'odore.|Sua amiga entra no shopping com o orçamento cheio.\nOs vendedores sentem o cheiro.|友だちが予算たっぷりでモールにやってきた。\n店員たちはそれを嗅ぎつける。|친구가 두둑한 예산을 들고 쇼핑몰에 들어선다.\n점원들은 냄새를 맡았다.|朋友带着满满的预算走进商场。\n店员们已经嗅到了。|朋友帶著滿滿的預算走進商場。\n店員們已經嗅到了。
+Your weapons fire on their own. Walk into clerks to shove them away.|Tus armas disparan solas. Choca con los vendedores para apartarlos.|Tes armes tirent toutes seules. Fonce dans les vendeurs pour les repousser.|Deine Waffen feuern von selbst. Lauf in Verkäufer, um sie wegzuschubsen.|Le armi sparano da sole. Vai addosso ai commessi per spingerli via.|Suas armas atiram sozinhas. Esbarre nos vendedores para empurrá-los.|武器は自動で攻撃する。店員にぶつかると押しのけられる。|무기는 자동으로 발사돼요. 점원에게 부딪혀 밀쳐 내세요.|武器会自动攻击。撞向店员可将其推开。|武器會自動攻擊。撞向店員可將其推開。
