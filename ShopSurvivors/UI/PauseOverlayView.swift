@@ -52,6 +52,7 @@ struct PauseOverlayView: View {
             .frame(maxWidth: 580, maxHeight: 310)
             .cardPanel()
             .padding(.horizontal, 20)
+            .tabletScale()
         }
     }
 

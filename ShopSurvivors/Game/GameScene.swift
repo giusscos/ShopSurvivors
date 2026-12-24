@@ -269,11 +269,15 @@ final class GameScene: SKScene {
         companion = CompanionNode()
         companion.position = CGPoint(x: 80, y: 40)
         companion.browseTarget = interestPoints.randomElement()
+        #if DEBUG
+        if DemoMode.shot { companion.browseTarget = CGPoint(x: -60, y: 20) }
+        #endif
         entityNode.addChild(companion)
     }
 
     override func update(_ currentTime: TimeInterval) {
         #if DEBUG
+        if DemoMode.frozen { return }
         if DemoMode.isActive {
             driveDemo()
             let start = CACurrentMediaTime()
@@ -292,16 +296,64 @@ final class GameScene: SKScene {
         let orbit = elapsed * 1.6
         let goal = CGPoint(x: companion.position.x + cos(orbit) * 62, y: companion.position.y + sin(orbit) * 62)
         session.moveVector = CGVector(dx: goal.x - player.position.x, dy: goal.y - player.position.y)
-        if session.isPausedForUpgrade, DemoMode.screen != "upgrade", let offer = session.upgradeOffers.first {
+        if session.isPausedForUpgrade, !(DemoMode.screen == "upgrade" && (DemoMode.staged || !DemoMode.shot)),
+           let offer = session.upgradeOffers.first {
             session.applyUpgrade(offer)
         }
-        guard DemoMode.stress else { return }
-        session.budget = session.startingBudget
-        session.timeRemaining = 60
+        if DemoMode.shot { stageShot(session: session) }
+        guard DemoMode.stress || DemoMode.shot else { return }
+        if DemoMode.video {
+            session.budget = max(session.budget, session.startingBudget * 0.55)
+        } else {
+            session.budget = session.startingBudget * (DemoMode.shot ? 0.78 : 1)
+            session.timeRemaining = DemoMode.shot ? 47 : 60
+        }
         if session.weapons.count < WeaponKind.allCases.count {
             session.weapons = WeaponKind.allCases.map { OwnedWeapon(kind: $0, level: 3) }
         }
-        while clerks.count < 60 { spawnClerk(type: store.weightedClerk()) }
+        while clerks.count < (DemoMode.shot ? 32 : 60) { spawnClerk(type: store.weightedClerk()) }
+    }
+
+    /// Waits until clerks crowd the friend, then triggers the requested moment.
+    private func stageShot(session: GameSession) {
+        guard !DemoMode.staged else { return }
+        let friend = companion.position
+        let near = clerks.filter { hypot($0.position.x - friend.x, $0.position.y - friend.y) < 230 }.count
+        guard elapsed > 9, near >= 8 || elapsed > 22 else { return }
+        DemoMode.staged = true
+        if DemoMode.video { DemoMode.markReady() }
+        Task {
+            if DemoMode.video { try? await Task.sleep(for: .seconds(1.5)) }
+            switch DemoMode.screen {
+            case "lure":
+                session.beginCouponAim()
+                session.requestCouponDeploy()
+                try? await Task.sleep(for: .seconds(0.9))
+            case "upgrade":
+                session.presentUpgrades([
+                    UpgradeOffer(kind: .weaponLevel, weapon: .barcodeLaser),
+                    UpgradeOffer(kind: .weaponLevel, weapon: store.startingWeapon),
+                    UpgradeOffer(kind: .willpower),
+                ])
+                try? await Task.sleep(for: .seconds(1.5))
+            case "won":
+                session.clerksDefeated = 164
+                session.playerLevel = 9
+                elapsed = store.duration
+                session.runElapsed = elapsed
+                if DemoMode.video {
+                    session.timeRemaining = 2.5
+                } else {
+                    session.endRun(won: true, storeId: store.id)
+                    try? await Task.sleep(for: .seconds(1.5))
+                }
+            default: break
+            }
+            guard !DemoMode.video else { return }
+            DemoMode.frozen = true
+            isPaused = true
+            DemoMode.markReady(after: 0.4)
+        }
     }
     #endif
 
@@ -604,6 +656,9 @@ final class GameScene: SKScene {
     private func beginCompanionBrowse() {
         companion.browsePause = TimeInterval.random(in: 0.8...2.2)
         companion.browseTarget = pickCompanionInterestPoint()
+        #if DEBUG
+        if DemoMode.shot { companion.browseTarget = CGPoint(x: .random(in: -130...130), y: .random(in: -80...80)) }
+        #endif
         companion.stuckTimer = 0
         companion.lastProgressDist = .greatestFiniteMagnitude
         maybeCompanionChat()

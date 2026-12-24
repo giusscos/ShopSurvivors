@@ -7,11 +7,27 @@ import QuartzCore
 ///
 ///     -demoStore electronics      start a run in this store straight away
 ///     -demoStress YES             keep the store full and the wallet topped up, log frame cost
-///     -demoScreen hub|title|settings|help|upgrade|difficulty|won|lost|tutorial|pause
+///     -demoShot YES               stage a busy run for App Store screenshots, freeze it, then write tmp/demo-ready
+///     -demoVideo YES              the same for the app preview, but the run keeps going
+///     -demoScreen hub|title|settings|help|upgrade|difficulty|won|lost|tutorial|pause|lure
 @MainActor
 enum DemoMode {
     static let store = UserDefaults.standard.string(forKey: "demoStore")
     static let stress = UserDefaults.standard.bool(forKey: "demoStress")
+    static let video = UserDefaults.standard.bool(forKey: "demoVideo")
+    static let shot = UserDefaults.standard.bool(forKey: "demoShot") || video
+    /// Set once the staged moment has been triggered.
+    static var staged = false
+    static var frozen = false
+
+    /// Tells the capture script that the screen is worth recording.
+    static func markReady(after delay: TimeInterval = 0) {
+        Task {
+            try? await Task.sleep(for: .seconds(delay))
+            FileManager.default.createFile(atPath: NSTemporaryDirectory() + "demo-ready", contents: nil)
+        }
+    }
+
     static let screen = UserDefaults.standard.string(forKey: "demoScreen")
     static var isActive: Bool { store != nil }
 

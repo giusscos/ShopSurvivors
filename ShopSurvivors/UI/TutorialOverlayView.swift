@@ -83,6 +83,7 @@ struct TutorialOverlayView: View {
             .frame(maxWidth: 440)
             .cardPanel()
             .padding(.horizontal, 20)
+            .tabletScale()
         }
     }
 }

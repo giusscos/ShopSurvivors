@@ -40,6 +40,7 @@ struct ResultView: View {
             .frame(maxWidth: 560)
             .cardPanel(accent: accent)
             .padding(.horizontal, 20)
+            .tabletScale()
         }
         .task { await askForReviewIfEarned() }
     }

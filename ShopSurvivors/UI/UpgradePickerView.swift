@@ -33,6 +33,7 @@ struct UpgradePickerView: View {
                 .frame(maxWidth: 640)
             }
             .padding(.horizontal, 24)
+            .tabletScale()
             // Ignore taps while cards fly in: thumbs are still down from steering.
             .allowsHitTesting(shown)
         }

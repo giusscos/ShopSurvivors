@@ -43,6 +43,7 @@ struct DifficultyPickerView: View {
             .frame(maxWidth: 580)
             .cardPanel(accent: store.accentColor)
             .padding(.horizontal, 20)
+            .tabletScale()
         }
     }
 

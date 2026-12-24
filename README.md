@@ -2,7 +2,7 @@
 
 A landscape-only iOS game inspired by *Vampire Survivors*, set in a mall. You protect your friend’s **budget** from aggressive store clerks and their sales pitches.
 
-**Price:** $2.99 (premium, no IAP)
+**Price:** $0.99 (premium, no IAP)
 
 ---
 

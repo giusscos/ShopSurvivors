@@ -87,6 +87,11 @@ extension View {
             .overlay(shape.strokeBorder(.white.opacity(0.14), lineWidth: 1.5))
     }
 
+    /// Pop-ups are laid out for iPhone; draw them larger on iPad so they don't look lost.
+    func tabletScale() -> some View {
+        scaleEffect(UIDevice.current.userInterfaceIdiom == .pad ? 1.5 : 1)
+    }
+
     /// Modal card.
     func cardPanel(accent: Color = Theme.teal, cornerRadius: CGFloat = 18) -> some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)

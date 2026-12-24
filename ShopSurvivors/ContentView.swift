@@ -7,7 +7,9 @@ struct ContentView: View {
     #if DEBUG
     private func startDemoIfRequested() {
         switch DemoMode.screen {
-        case "hub": session.goLevelSelect()
+        case "hub":
+            session.goLevelSelect()
+            DemoMode.markReady(after: 3)
         case "settings": session.goSettings()
         case "help": session.goHowToPlay()
         case "title": session.goTitle()
@@ -25,6 +27,7 @@ struct ContentView: View {
             UserDefaults.standard.register(defaults: ["hasCompletedTutorial": true])
         }
         session.startStore(store)
+        guard !DemoMode.shot else { return } // GameScene stages these itself.
         Task {
             try? await Task.sleep(for: .seconds(4))
             switch DemoMode.screen {
