@@ -118,7 +118,7 @@ struct SettingsView: View {
                         }
 
                         settingsSection("Legal") {
-                            Link(destination: URL(string: "https://giusscos.it/privacy")!) {
+                            Link(destination: URL(string: "https://giusscos.com/work/shop-survivors/privacy/")!) {
                                 settingsRow(title: "Privacy Policy", subtitle: "How your data is handled")
                             }
                             Link(destination: URL(string: "https://www.apple.com/legal/internet-services/itunes/dev/stdeula/")!) {

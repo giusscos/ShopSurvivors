@@ -9,7 +9,7 @@ Limits: name and subtitle 30 characters, keywords 100, promotional text 170.
 Before submitting:
 
 - [x] Screenshots (iPhone, iPhone Duo, iPad; 11 languages) and the app preview are in the 1.1 draft
-- [ ] Age rating: answer the new questions (App Store Connect asks for them by 15 January 2027 or the next submission)
+- [x] Age rating: new questions answered (no shared location, no dating), 13+
 - [ ] Play one run on a real iPhone: frame rate, sound, haptics
 - [ ] Build number is above the last uploaded build (3)
 

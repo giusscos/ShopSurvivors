@@ -11,3 +11,6 @@ Shop Survivors is a survivors-style action roguelite where the enemy is the sale
 • Game controller support and up to 120 fps
 
 One purchase. No ads, no in-app purchases, playable offline.
+
+Terms of use: https://www.apple.com/legal/internet-services/itunes/dev/stdeula/
+Privacy policy: https://giusscos.com/work/shop-survivors/privacy/
